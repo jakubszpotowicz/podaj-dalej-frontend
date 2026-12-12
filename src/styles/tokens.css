@@ -1,0 +1,205 @@
+/* Podaj Dalej – Design System */
+
+:root {
+  /* ==============================
+       COLORS
+       ============================== */
+
+  /* Brand */
+  --color-brand-primary: #077b80;
+  --color-brand-disabled: #e8eeee;
+  --color-brand-hover: #065d62;
+  --color-brand-active: #04494d;
+  --color-brand-light: #e6f4f3;
+
+  /* Text */
+  --color-text-primary: #172c31;
+  --color-text-secondary: #52666a;
+  --color-text-brand: #065d62;
+  --color-text-inverse: #ffffff;
+
+  /* Surface */
+  --color-surface-background: #f7f9f9;
+  --color-surface-primary: #ffffff;
+  --color-surface-brand-light: #e6f4f3;
+
+  /* Border */
+  --color-border-interactive: #788d90;
+  --color-border-subtle: #d5dfdf;
+
+  /* Semantic – Error */
+  --color-semantic-error-background: #fdece9;
+  --color-semantic-error-text-border: #b42419;
+
+  /* Semantic – Success */
+  --color-semantic-success-background: #e7f5ec;
+  --color-semantic-success-text-border: #257044;
+
+  /* Semantic – Warning */
+  --color-semantic-warning-background: #fff4d6;
+  --color-semantic-warning-text-border: #946200;
+
+  /* Semantic – Info */
+  --color-semantic-info-background: #eaf1ff;
+  --color-semantic-info-text-border: #2459a6;
+
+  /* Mode */
+  --color-mode-give: #864f1d;
+  --color-mode-swap: #7754a7;
+  --color-mode-rent: #065d62;
+
+  /* ==============================
+       TYPOGRAPHY
+       ============================== */
+
+  /* Font family */
+  --font-family: 'Inter', sans-serif;
+
+  /* Font weights */
+  --font-weight-regular: 400;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-weight-extrabold: 800;
+
+  /* Heading – Desktop */
+  --font-heading-h1-size: 40px;
+  --font-heading-h1-line-height: 48px;
+  --font-heading-h1-weight: var(--font-weight-bold);
+  --font-heading-h1-letter-spacing: -0.01em;
+
+  --font-heading-h2-size: 32px;
+  --font-heading-h2-line-height: 40px;
+  --font-heading-h2-weight: var(--font-weight-bold);
+  --font-heading-h2-letter-spacing: -0.01em;
+
+  --font-heading-h3-size: 24px;
+  --font-heading-h3-line-height: 32px;
+  --font-heading-h3-weight: var(--font-weight-semibold);
+  --font-heading-h3-letter-spacing: -0.01em;
+
+  --font-heading-h4-size: 20px;
+  --font-heading-h4-line-height: 28px;
+  --font-heading-h4-weight: var(--font-weight-semibold);
+  --font-heading-h4-letter-spacing: 0;
+
+  /* Heading – Mobile */
+  --font-heading-mobile-h1-size: 32px;
+  --font-heading-mobile-h1-line-height: 40px;
+  --font-heading-mobile-h1-weight: var(--font-weight-bold);
+  --font-heading-mobile-h1-letter-spacing: -0.01em;
+
+  --font-heading-mobile-h2-size: 24px;
+  --font-heading-mobile-h2-line-height: 32px;
+  --font-heading-mobile-h2-weight: var(--font-weight-bold);
+  --font-heading-mobile-h2-letter-spacing: -0.01em;
+
+  --font-heading-mobile-h3-size: 20px;
+  --font-heading-mobile-h3-line-height: 28px;
+  --font-heading-mobile-h3-weight: var(--font-weight-semibold);
+  --font-heading-mobile-h3-letter-spacing: 0;
+
+  --font-heading-mobile-h4-size: 16px;
+  --font-heading-mobile-h4-line-height: 24px;
+  --font-heading-mobile-h4-weight: var(--font-weight-semibold);
+  --font-heading-mobile-h4-letter-spacing: 0;
+
+  /* Body */
+  --font-body-large-size: 18px;
+  --font-body-large-line-height: 28px;
+  --font-body-large-weight: var(--font-weight-regular);
+  --font-body-large-letter-spacing: 0;
+
+  --font-body-medium-size: 16px;
+  --font-body-medium-line-height: 24px;
+  --font-body-medium-weight: var(--font-weight-regular);
+  --font-body-medium-letter-spacing: 0;
+
+  --font-body-small-size: 14px;
+  --font-body-small-line-height: 20px;
+  --font-body-small-weight: var(--font-weight-regular);
+  --font-body-small-letter-spacing: 0;
+
+  /* Label */
+  --font-label-medium-size: 14px;
+  --font-label-medium-line-height: 20px;
+  --font-label-medium-weight: var(--font-weight-semibold);
+  --font-label-medium-letter-spacing: 0;
+
+  --font-label-small-size: 12px;
+  --font-label-small-line-height: 16px;
+  --font-label-small-weight: var(--font-weight-semibold);
+  --font-label-small-letter-spacing: 0;
+
+  /* Caption */
+  --font-caption-default-size: 12px;
+  --font-caption-default-line-height: 16px;
+  --font-caption-default-weight: var(--font-weight-regular);
+  --font-caption-default-letter-spacing: 0;
+
+  /* Button */
+  --font-button-default-size: 14px;
+  --font-button-default-line-height: 20px;
+  --font-button-default-weight: var(--font-weight-bold);
+  --font-button-default-letter-spacing: 0;
+
+  --font-button-small-size: 12px;
+  --font-button-small-line-height: 16px;
+  --font-button-small-weight: var(--font-weight-bold);
+  --font-button-small-letter-spacing: 0;
+
+  /* Logo – Desktop */
+  --font-logo-size: 28px;
+  --font-logo-line-height: 36px;
+  --font-logo-weight: var(--font-weight-extrabold);
+  --font-logo-letter-spacing: -0.04em;
+
+  /* Logo – Mobile */
+  --font-logo-mobile-size: 24px;
+  --font-logo-mobile-line-height: 32px;
+  --font-logo-mobile-weight: var(--font-weight-extrabold);
+  --font-logo-mobile-letter-spacing: -0.04em;
+
+  /* ==============================
+       SPACING
+       ============================== */
+
+  --spacing-2: 2px;
+  --spacing-4: 4px;
+  --spacing-8: 8px;
+  --spacing-10: 10px;
+  --spacing-12: 12px;
+  --spacing-16: 16px;
+  --spacing-20: 20px;
+  --spacing-24: 24px;
+  --spacing-32: 32px;
+  --spacing-40: 40px;
+  --spacing-48: 48px;
+  --spacing-64: 64px;
+  --spacing-96: 96px;
+  --spacing-120: 120px;
+
+  /* ==============================
+       BORDER RADIUS
+       ============================== */
+
+  --radius-none: 0px;
+  --radius-small: 4px;
+  --radius-medium: 8px;
+  --radius-large: 12px;
+  --radius-xlarge: 16px;
+  --radius-full: 999px;
+
+  /* ==============================
+       SHADOWS
+       ============================== */
+
+  /* No shadow tokens defined in Figma yet. */
+
+  /* ==============================
+       BREAKPOINTS
+       ============================== */
+
+  --breakpoint-mobile: 360px;
+  --breakpoint-tablet: 768px;
+  --breakpoint-desktop: 1280px;
+}

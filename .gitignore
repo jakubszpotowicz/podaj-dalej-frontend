@@ -153,3 +153,5 @@ vite.config.ts.timestamp-*
 
 # macOS
 .DS_Store
+*storybook.log
+storybook-static
