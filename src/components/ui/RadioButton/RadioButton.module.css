@@ -1,0 +1,159 @@
+/* RadioButton wrapper */
+
+.wrapper {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-8);
+
+  cursor: pointer;
+}
+
+/* RadioButton control */
+
+.control {
+  position: relative;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: var(--spacing-24);
+  height: var(--spacing-24);
+
+  flex-shrink: 0;
+}
+
+/* Native radio input */
+
+.input {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+
+  width: 100%;
+  height: 100%;
+
+  margin: 0;
+  opacity: 0;
+
+  cursor: pointer;
+}
+
+/* Outer circle */
+
+.circle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: var(--spacing-20);
+  height: var(--spacing-20);
+
+  box-sizing: border-box;
+
+  background-color: var(--color-surface-primary);
+  border: var(--spacing-2) solid var(--color-border-interactive);
+  border-radius: var(--radius-full);
+
+  pointer-events: none;
+
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease;
+}
+
+/* Inner dot */
+
+.dot {
+  width: var(--spacing-10);
+  height: var(--spacing-10);
+
+  border-radius: var(--radius-full);
+  background-color: var(--color-brand-primary);
+
+  opacity: 0;
+
+  transition:
+    opacity 150ms ease,
+    background-color 150ms ease;
+}
+
+/* Label */
+
+.label {
+  color: var(--color-text-primary);
+
+  font-family: var(--font-family);
+  font-size: var(--font-body-medium-size);
+  font-weight: var(--font-body-medium-weight);
+  line-height: var(--font-body-medium-line-height);
+  letter-spacing: var(--font-body-medium-letter-spacing);
+}
+
+/* Checked */
+
+.input:checked + .circle {
+  border-color: var(--color-brand-primary);
+}
+
+.input:checked + .circle .dot {
+  opacity: 1;
+}
+
+/* Default hover */
+
+.wrapper:not(.disabled):hover .circle {
+  border-color: var(--color-brand-hover);
+}
+
+/* Checked hover */
+
+.wrapper:not(.disabled):hover .input:checked + .circle .dot {
+  background-color: var(--color-brand-hover);
+}
+
+/* Focus */
+
+.input:focus-visible + .circle {
+  border-color: var(--color-brand-primary);
+
+  outline: var(--spacing-2) solid var(--color-brand-primary);
+  outline-offset: var(--spacing-2);
+}
+
+/* Checked focus */
+
+.input:checked:focus-visible + .circle .dot {
+  background-color: var(--color-brand-primary);
+}
+
+/* Disabled */
+
+.disabled,
+.disabled .input {
+  cursor: not-allowed;
+}
+
+.input:disabled + .circle {
+  background-color: var(--color-brand-disabled);
+  border-color: var(--color-border-subtle);
+}
+
+.disabled .label {
+  color: var(--color-text-secondary);
+}
+
+/* Checked disabled */
+
+.input:checked:disabled + .circle .dot {
+  background-color: var(--color-text-secondary);
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .circle,
+  .dot {
+    transition: none;
+  }
+}

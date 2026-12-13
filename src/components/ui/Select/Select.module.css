@@ -1,0 +1,174 @@
+/* Select wrapper */
+
+.wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-8);
+
+    width: 100%;
+    min-width: 0;
+}
+
+/* Label */
+
+.label {
+    color: var(--color-text-primary);
+
+    font-family: var(--font-family);
+    font-size: var(--font-label-medium-size);
+    font-weight: var(--font-label-medium-weight);
+    line-height: var(--font-label-medium-line-height);
+    letter-spacing: var(--font-label-medium-letter-spacing);
+}
+
+/* Select field */
+
+.field {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+
+    width: 100%;
+    min-width: 0;
+    min-height: var(--spacing-48);
+
+    box-sizing: border-box;
+
+    background-color: var(--color-surface-primary);
+    border: 1px solid var(--color-border-interactive);
+    border-radius: var(--radius-medium);
+
+    transition:
+            background-color 150ms ease,
+            border-color 150ms ease;
+}
+
+/* Native select */
+
+.select {
+    appearance: none;
+
+    width: 100%;
+    min-width: 0;
+    min-height: calc(var(--spacing-48) - 2px);
+
+    box-sizing: border-box;
+
+    padding: var(--spacing-10) var(--spacing-48)
+    var(--spacing-10) var(--spacing-12);
+
+    border: none;
+    border-radius: inherit;
+    outline: none;
+    background: transparent;
+
+    color: var(--color-text-primary);
+
+    font-family: var(--font-family);
+    font-size: var(--font-body-medium-size);
+    font-weight: var(--font-body-medium-weight);
+    line-height: var(--font-body-medium-line-height);
+    letter-spacing: var(--font-body-medium-letter-spacing);
+
+    cursor: pointer;
+}
+
+/* Placeholder */
+
+.select:has(option[value='']:checked) {
+    color: var(--color-text-secondary);
+}
+
+.select option {
+    color: var(--color-text-primary);
+    background-color: var(--color-surface-primary);
+}
+
+/* Chevron icon */
+
+.icon {
+    position: absolute;
+    right: var(--spacing-12);
+    top: 50%;
+
+    width: var(--spacing-24);
+    height: var(--spacing-24);
+
+    transform: translateY(-50%);
+
+    color: var(--color-text-primary);
+    stroke-width: 2;
+
+    pointer-events: none;
+}
+
+/* Hover */
+
+.wrapper:not(.disabled) .field:hover {
+    border-color: var(--color-brand-hover);
+}
+
+/* Focus */
+
+.wrapper:not(.disabled) .field:focus-within {
+    border-color: var(--color-brand-primary);
+
+    outline: var(--spacing-2) solid var(--color-brand-primary);
+    outline-offset: var(--spacing-2);
+}
+
+/* Error */
+
+.wrapper:not(.disabled) .field.error {
+    border-color: var(--color-semantic-error-text-border);
+}
+
+/* Disabled */
+
+.disabled .field {
+    background-color: var(--color-brand-disabled);
+    border-color: var(--color-border-subtle);
+
+    cursor: not-allowed;
+}
+
+.disabled .label,
+.disabled .select,
+.disabled .icon {
+    color: var(--color-text-secondary);
+}
+
+.disabled .select {
+    cursor: not-allowed;
+    opacity: 1;
+}
+
+/* Helper text and error message */
+
+.helperText,
+.errorMessage {
+    font-family: var(--font-family);
+    font-size: var(--font-caption-default-size);
+    font-weight: var(--font-caption-default-weight);
+    line-height: var(--font-caption-default-line-height);
+    letter-spacing: var(--font-caption-default-letter-spacing);
+
+    overflow-wrap: anywhere;
+}
+
+.helperText {
+    color: var(--color-text-secondary);
+}
+
+.errorMessage {
+    color: var(--color-semantic-error-text-border);
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    .field {
+        transition: none;
+    }
+}

@@ -1,0 +1,127 @@
+/* Textarea wrapper */
+
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+
+  width: 100%;
+  min-width: 0;
+}
+
+/* Label */
+
+.label {
+  color: var(--color-text-primary);
+
+  font-family: var(--font-family);
+  font-size: var(--font-label-medium-size);
+  font-weight: var(--font-label-medium-weight);
+  line-height: var(--font-label-medium-line-height);
+  letter-spacing: var(--font-label-medium-letter-spacing);
+}
+
+/* Textarea field */
+
+.field {
+  display: block;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 144px;
+
+  box-sizing: border-box;
+  padding: var(--spacing-12);
+
+  background-color: var(--color-surface-primary);
+  border: 1px solid var(--color-border-interactive);
+  border-radius: var(--radius-medium);
+
+  color: var(--color-text-primary);
+
+  font-family: var(--font-family);
+  font-size: var(--font-body-medium-size);
+  font-weight: var(--font-body-medium-weight);
+  line-height: var(--font-body-medium-line-height);
+  letter-spacing: var(--font-body-medium-letter-spacing);
+
+  resize: vertical;
+
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease;
+}
+
+/* Placeholder */
+
+.field::placeholder {
+  color: var(--color-text-secondary);
+  opacity: 1;
+}
+
+/* Hover */
+
+.field:hover:not(:disabled) {
+  border-color: var(--color-brand-hover);
+}
+
+/* Focus */
+
+.field:focus:not(:disabled) {
+  border-color: var(--color-brand-primary);
+
+  outline: var(--spacing-2) solid var(--color-brand-primary);
+  outline-offset: var(--spacing-2);
+}
+
+/* Error */
+
+.field.error:not(:disabled) {
+  border-color: var(--color-semantic-error-text-border);
+}
+
+/* Disabled */
+
+.field:disabled {
+  background-color: var(--color-brand-disabled);
+  border-color: var(--color-border-subtle);
+
+  color: var(--color-text-secondary);
+
+  cursor: not-allowed;
+  resize: none;
+  opacity: 1;
+}
+
+.disabled .label {
+  color: var(--color-text-secondary);
+}
+
+/* Helper text and error message */
+
+.helperText,
+.errorMessage {
+  font-family: var(--font-family);
+  font-size: var(--font-caption-default-size);
+  font-weight: var(--font-caption-default-weight);
+  line-height: var(--font-caption-default-line-height);
+  letter-spacing: var(--font-caption-default-letter-spacing);
+
+  overflow-wrap: anywhere;
+}
+
+.helperText {
+  color: var(--color-text-secondary);
+}
+
+.errorMessage {
+  color: var(--color-semantic-error-text-border);
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .field {
+    transition: none;
+  }
+}
