@@ -179,6 +179,14 @@
   --spacing-120: 120px;
 
   /* ==============================
+       COMPONENT SIZES
+       ============================== */
+
+  --size-icon-button-small: var(--spacing-32);
+  --size-icon-button-medium: var(--spacing-40);
+  --size-icon-button-large: 44px;
+
+  /* ==============================
        BORDER RADIUS
        ============================== */
 
