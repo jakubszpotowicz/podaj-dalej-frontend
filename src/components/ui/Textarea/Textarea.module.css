@@ -48,8 +48,8 @@
   resize: vertical;
 
   transition:
-    background-color 150ms ease,
-    border-color 150ms ease;
+          background-color 150ms ease,
+          border-color 150ms ease;
 }
 
 /* Placeholder */
@@ -72,6 +72,11 @@
 
   outline: var(--spacing-2) solid var(--color-brand-primary);
   outline-offset: var(--spacing-2);
+}
+
+.field.error:focus:not(:disabled) {
+  border-color: var(--color-semantic-error-text-border);
+  outline-color: var(--color-semantic-error-text-border);
 }
 
 /* Error */

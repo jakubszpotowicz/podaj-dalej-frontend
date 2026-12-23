@@ -1,0 +1,36 @@
+
+/* badge */
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-start;
+    box-sizing: border-box;
+
+    min-height: var(--spacing-24);
+    padding: var(--spacing-4) var(--spacing-8);
+
+    color: var(--color-text-inverse);
+
+    border: 1px solid transparent;
+    border-radius: var(--radius-medium);
+
+    font-family: var(--font-family);
+    font-size: var(--font-label-small-size);
+    font-weight: var(--font-label-small-weight);
+    line-height: var(--font-label-small-line-height);
+    letter-spacing: var(--font-label-small-letter-spacing);
+}
+/* Give badge */
+.give {
+    background-color: var(--color-mode-give);
+}
+/* Swap badge */
+.swap {
+    background-color: var(--color-mode-swap);
+}
+/* Rent badge */
+.rent {
+    background-color: var(--color-mode-rent);
+}
+

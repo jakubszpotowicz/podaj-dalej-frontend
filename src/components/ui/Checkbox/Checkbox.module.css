@@ -60,9 +60,9 @@
   pointer-events: none;
 
   transition:
-    background-color 150ms ease,
-    border-color 150ms ease,
-    color 150ms ease;
+          background-color 150ms ease,
+          border-color 150ms ease,
+          color 150ms ease;
 }
 
 /* Checkmark */
@@ -111,6 +111,12 @@
   outline-offset: var(--spacing-2);
 }
 
+/* Error */
+
+.wrapper:not(.disabled) .input[aria-invalid='true']:not(:checked) + .box {
+  border-color: var(--color-semantic-error-text-border);
+}
+
 /* Label */
 
 .label {
@@ -122,6 +128,7 @@
   line-height: var(--font-body-medium-line-height);
   letter-spacing: var(--font-body-medium-letter-spacing);
 
+  cursor: inherit;
   overflow-wrap: anywhere;
 }
 
@@ -131,7 +138,8 @@
   cursor: not-allowed;
 }
 
-.input:disabled + .box {
+.input:disabled + .box,
+.input:disabled:checked + .box {
   background-color: var(--color-brand-disabled);
   border-color: var(--color-border-subtle);
 }

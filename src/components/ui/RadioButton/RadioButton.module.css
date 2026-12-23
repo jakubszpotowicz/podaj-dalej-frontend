@@ -5,6 +5,9 @@
   align-items: center;
   gap: var(--spacing-8);
 
+  width: fit-content;
+  max-width: 100%;
+
   cursor: pointer;
 }
 
@@ -36,7 +39,7 @@
   margin: 0;
   opacity: 0;
 
-  cursor: pointer;
+  cursor: inherit;
 }
 
 /* Outer circle */
@@ -58,8 +61,8 @@
   pointer-events: none;
 
   transition:
-    background-color 150ms ease,
-    border-color 150ms ease;
+          background-color 150ms ease,
+          border-color 150ms ease;
 }
 
 /* Inner dot */
@@ -74,8 +77,8 @@
   opacity: 0;
 
   transition:
-    opacity 150ms ease,
-    background-color 150ms ease;
+          opacity 150ms ease,
+          background-color 150ms ease;
 }
 
 /* Label */
@@ -88,6 +91,9 @@
   font-weight: var(--font-body-medium-weight);
   line-height: var(--font-body-medium-line-height);
   letter-spacing: var(--font-body-medium-letter-spacing);
+
+  cursor: inherit;
+  overflow-wrap: anywhere;
 }
 
 /* Checked */
@@ -125,6 +131,12 @@
 
 .input:checked:focus-visible + .circle .dot {
   background-color: var(--color-brand-primary);
+}
+
+/* Error */
+
+.wrapper:not(.disabled) .input[aria-invalid='true']:not(:checked) + .circle {
+  border-color: var(--color-semantic-error-text-border);
 }
 
 /* Disabled */

@@ -1,0 +1,108 @@
+.card {
+    width: 100%;
+    max-width: 420px;
+    background: var(--color-surface-primary, #ffffff);
+    border-radius: var(--radius-large, 12px);
+    padding: var(--spacing-24, 24px);
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-20, 20px);
+}
+
+.tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--spacing-8, 8px);
+}
+
+.tab {
+    text-align: center;
+    padding: var(--spacing-8, 8px) var(--spacing-12, 12px);
+    border-radius: var(--radius-medium, 8px);
+    text-decoration: none;
+    font-weight: 600;
+    color: var(--color-text-secondary, #52666a);
+    background: var(--color-surface-background, #f7f9f9);
+}
+
+.tabActive {
+    color: var(--color-brand-primary, #077b80);
+    background: var(--color-brand-light, #e6f4f3);
+}
+
+.header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-4, 4px);
+}
+
+.title {
+    margin: 0;
+}
+
+.subtitle {
+    margin: 0;
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--color-text-secondary, #52666a);
+}
+
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-16, 16px);
+}
+
+.metaRow {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-12, 12px);
+    flex-wrap: wrap;
+}
+
+.link {
+    font-size: 14px;
+    color: var(--color-brand-primary, #077b80);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.link:hover {
+    text-decoration: underline;
+}
+
+.formError {
+    margin: 0;
+    padding: var(--spacing-12, 12px);
+    border-radius: var(--radius-medium, 8px);
+    font-size: 14px;
+    color: var(  --color-semantic-error-text-border, #b42419);
+    background: var(--color-semantic-error-background, #fdece9);
+}
+
+.fullWidth {
+    width: 100%;
+}
+
+.divider {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-12, 12px);
+    color: var(--color-text-secondary, #52666a);
+    font-size: 12px;
+}
+
+.divider::before,
+.divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--color-border-subtle, #d5dfdf);
+}
+
+.footerText {
+    margin: 0;
+    text-align: center;
+    font-size: 14px;
+    color: var(--color-text-secondary, #52666a);
+}

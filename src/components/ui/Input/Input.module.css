@@ -39,8 +39,8 @@
   border-radius: var(--radius-medium);
 
   transition:
-    background-color 150ms ease,
-    border-color 150ms ease;
+          background-color 150ms ease,
+          border-color 150ms ease;
 }
 
 /* Native input */
@@ -84,6 +84,11 @@
   outline-offset: var(--spacing-2);
 }
 
+.wrapper:not(.disabled) .field.error:focus-within {
+  border-color: var(--color-semantic-error-text-border);
+  outline-color: var(--color-semantic-error-text-border);
+}
+
 .input:focus-visible {
   outline: none;
 }
@@ -124,6 +129,7 @@
 
   flex-shrink: 0;
   color: var(--color-text-secondary);
+  pointer-events: none;
 }
 
 .icon svg {
@@ -149,6 +155,16 @@
   background: transparent;
 
   color: var(--color-text-secondary);
+  cursor: pointer;
+}
+
+.passwordToggle:focus-visible {
+  outline: 2px solid var(--color-brand-primary);
+  outline-offset: 2px;
+}
+
+.passwordToggle:disabled {
+  cursor: not-allowed;
 }
 
 .passwordToggle svg {

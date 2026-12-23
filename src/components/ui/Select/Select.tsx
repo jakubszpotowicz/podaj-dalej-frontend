@@ -9,10 +9,8 @@ export interface SelectOption {
   disabled?: boolean
 }
 
-export interface SelectProps extends Omit<
-  SelectHTMLAttributes<HTMLSelectElement>,
-  'multiple' | 'size'
-> {
+export interface SelectProps
+    extends Omit<SelectHTMLAttributes<HTMLSelectElement>, 'multiple' | 'size'> {
   label?: string
   placeholder?: string
   options: SelectOption[]
@@ -22,73 +20,81 @@ export interface SelectProps extends Omit<
 }
 
 export function Select({
-  id,
-  label,
-  placeholder = 'Wybierz opcję',
-  options,
-  helperText,
-  error = false,
-  errorMessage,
-  disabled = false,
-  className,
-  value,
-  defaultValue,
-  'aria-describedby': ariaDescribedBy,
-  ...props
-}: SelectProps) {
+                         id,
+                         label,
+                         placeholder = 'Wybierz opcję',
+                         options,
+                         helperText,
+                         error = false,
+                         errorMessage,
+                         disabled = false,
+                         className,
+                         value,
+                         defaultValue,
+                         'aria-describedby': ariaDescribedBy,
+                         ...props
+                       }: SelectProps) {
   const generatedId = useId()
   const selectId = id ?? generatedId
 
   const hasError = error || Boolean(errorMessage)
-  const message = hasError ? errorMessage : helperText
+  const message = hasError ? (errorMessage ?? 'Niepoprawna wartość') : helperText
   const messageId = `${selectId}-message`
 
   const describedBy = [ariaDescribedBy, message ? messageId : undefined].filter(Boolean).join(' ')
 
   const wrapperClassName = [styles.wrapper, disabled ? styles.disabled : '', className]
-    .filter(Boolean)
-    .join(' ')
+      .filter(Boolean)
+      .join(' ')
 
   const fieldClassName = [styles.field, hasError ? styles.error : ''].filter(Boolean).join(' ')
 
+  const selectValueProps =
+      value !== undefined
+          ? { value }
+          : { defaultValue: defaultValue ?? '' }
+
   return (
-    <div className={wrapperClassName}>
-      {label && (
-        <label htmlFor={selectId} className={styles.label}>
-          {label}
-        </label>
-      )}
+      <div className={wrapperClassName}>
+        {label && (
+            <label htmlFor={selectId} className={styles.label}>
+              {label}
+            </label>
+        )}
 
-      <div className={fieldClassName}>
-        <select
-          {...props}
-          id={selectId}
-          className={styles.select}
-          disabled={disabled}
-          value={value}
-          defaultValue={value === undefined ? (defaultValue ?? '') : undefined}
-          aria-invalid={hasError}
-          aria-describedby={describedBy || undefined}
-        >
-          <option value="" disabled hidden>
-            {placeholder}
-          </option>
-
-          {options.map((option) => (
-            <option key={option.value} value={option.value} disabled={option.disabled}>
-              {option.label}
+        <div className={fieldClassName}>
+          <select
+              {...props}
+              {...selectValueProps}
+              id={selectId}
+              className={styles.select}
+              disabled={disabled}
+              aria-invalid={hasError}
+              aria-describedby={describedBy || undefined}
+          >
+            <option value="" disabled hidden>
+              {placeholder}
             </option>
-          ))}
-        </select>
 
-        <ChevronDown className={styles.icon} aria-hidden="true" />
-      </div>
+            {options.map((option) => (
+                <option key={option.value} value={option.value} disabled={option.disabled}>
+                  {option.label}
+                </option>
+            ))}
+          </select>
 
-      {message && (
-        <span id={messageId} className={hasError ? styles.errorMessage : styles.helperText}>
+          <ChevronDown className={styles.icon} aria-hidden="true" />
+        </div>
+
+        {message && (
+            <span
+                id={messageId}
+                role={hasError ? 'alert' : undefined}
+                className={hasError ? styles.errorMessage : styles.helperText}
+            >
           {message}
         </span>
-      )}
-    </div>
+        )}
+      </div>
   )
 }
