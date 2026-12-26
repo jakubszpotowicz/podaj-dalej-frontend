@@ -97,7 +97,7 @@ export function RegisterForm({ onSuccess, onGoogleLogin }: RegisterFormProps) {
             })
 
             onSuccess?.(response.user.email)
-            onSuccess?.(response.user.email)
+
         } catch (error) {
             setFormError(
                 error instanceof Error ? error.message : 'Nie udało się utworzyć konta. Spróbuj ponownie.',
