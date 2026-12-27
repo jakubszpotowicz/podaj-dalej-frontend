@@ -3,12 +3,12 @@ import type { FormEvent } from 'react'
 import { Link } from 'react-router-dom'
 import { Input } from '../../components/ui/Input'
 import { Button } from '../../components/ui/Button'
-import { Checkbox } from '../../components/ui/Checkbox'
 import { validateLogin } from './authValidation'
 import type { AuthFieldErrors } from './authValidation'
 import { mockLogin } from '../../services/auth.mock'
 import styles from './LoginForm.module.css'
-
+import { AuthModeSwitch } from './AuthModeSwitch'
+import GoogleIcon from './GoogleIcon'
 export interface LoginFormProps {
     onSuccess?: (email: string) => void
     onGoogleLogin?: () => void
@@ -17,7 +17,6 @@ export interface LoginFormProps {
 export function LoginForm({ onSuccess, onGoogleLogin }: LoginFormProps) {
     const [email, setEmail] = useState('')
     const [password, setPassword] = useState('')
-    const [rememberMe, setRememberMe] = useState(false)
 
     const [fieldErrors, setFieldErrors] = useState<AuthFieldErrors>({})
     const [formError, setFormError] = useState<string | null>(null)
@@ -62,14 +61,7 @@ export function LoginForm({ onSuccess, onGoogleLogin }: LoginFormProps) {
 
     return (
         <section className={styles.card} aria-labelledby="login-heading">
-            <nav className={styles.tabs} aria-label="Tryb konta">
-                <Link to="/login" className={`${styles.tab} ${styles.tabActive}`} aria-current="page">
-                    Logowanie
-                </Link>
-                <Link to="/register" className={styles.tab}>
-                    Rejestracja
-                </Link>
-            </nav>
+            <AuthModeSwitch activeMode="login" />
 
             <div className={styles.header}>
                 <h1 id="login-heading" className={styles.title}>
@@ -116,14 +108,7 @@ export function LoginForm({ onSuccess, onGoogleLogin }: LoginFormProps) {
                 />
 
                 <div className={styles.metaRow}>
-                    <Checkbox
-                        name="rememberMe"
-                        label="Zapamiętaj mnie"
-                        checked={rememberMe}
-                        disabled={isBusy}
-                        onChange={(event) => setRememberMe(event.target.checked)}
-                    />
-                    <Link to="/forgot-password" className={styles.link}>
+                    <Link to="/forgot-password" className={styles.footerLink}>
                         Nie pamiętasz hasła?
                     </Link>
                 </div>
@@ -154,16 +139,21 @@ export function LoginForm({ onSuccess, onGoogleLogin }: LoginFormProps) {
                     disabled={isSubmitting}
                     onClick={handleGoogleClick}
                 >
-                    Kontynuuj z Google
+    <span className={styles.googleButtonContent}>
+        <GoogleIcon size={20} />
+        <span>Kontynuuj z Google</span>
+    </span>
                 </Button>
+
             </form>
 
             <p className={styles.footerText}>
                 Nie masz konta?{' '}
-                <Link to="/register" className={styles.link}>
+                <Link to="/register" className={styles.footerLink}>
                     Zarejestruj się
                 </Link>
             </p>
+
         </section>
     )
 }

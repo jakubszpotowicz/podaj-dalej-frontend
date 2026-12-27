@@ -6,6 +6,8 @@ import { Button } from '../../components/ui/Button'
 import { Checkbox } from '../../components/ui/Checkbox'
 import { mockRegister } from '../../services/auth.mock'
 import styles from './RegisterForm.module.css'
+import { AuthModeSwitch } from './AuthModeSwitch'
+import GoogleIcon from './GoogleIcon'
 
 export interface RegisterFormProps {
     onSuccess?: (email: string) => void
@@ -122,21 +124,15 @@ export function RegisterForm({ onSuccess, onGoogleLogin }: RegisterFormProps) {
 
     return (
         <section className={styles.card} aria-labelledby="register-heading">
-            <nav className={styles.tabs} aria-label="Tryb konta">
-                <Link to="/login" className={styles.tab}>
-                    Logowanie
-                </Link>
-                <Link to="/register" className={`${styles.tab} ${styles.tabActive}`} aria-current="page">
-                    Rejestracja
-                </Link>
-            </nav>
+            <AuthModeSwitch activeMode="register" />
+
 
             <div className={styles.header}>
                 <h1 id="register-heading" className={styles.title}>
                     Załóż konto
                 </h1>
                 <p className={styles.subtitle}>
-                    Oddawaj, wymieniaj i wypożyczaj przedmioty w swojej okolicy
+                    Witaj w Podaj Dalej!
                 </p>
             </div>
 
@@ -266,7 +262,10 @@ export function RegisterForm({ onSuccess, onGoogleLogin }: RegisterFormProps) {
                     disabled={isSubmitting}
                     onClick={handleGoogleClick}
                 >
-                    Kontynuuj z Google
+    <span className={styles.googleButtonContent}>
+        <GoogleIcon size={20} />
+        <span>Kontynuuj z Google</span>
+    </span>
                 </Button>
             </form>
 

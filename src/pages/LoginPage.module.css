@@ -1,0 +1,232 @@
+.page {
+    min-height: 100vh;
+    background: var(--color-surface-background, #f7f9f9);
+    display: flex;
+    flex-direction: column;
+}
+
+/* Mobile (domyślny) */
+/* Mobile (domyślny) */
+.mobileShell {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: var(--color-surface-background, #f7f9f9);
+}
+
+.mobileHeader {
+    height: 56px;
+    padding: 0 16px;
+    display: flex;
+    align-items: center;
+    background: var(--color-surface-primary, #ffffff);
+    border-bottom: 1px solid var(--color-border-subtle, #d5dfdf);
+}
+
+.mobileContent {
+    flex: 1;
+    padding: 24px 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+
+.desktopShell {
+    display: none;
+}
+
+.statusMessage {
+    margin: 0;
+    text-align: center;
+    font-size: 14px;
+    color: var(--color-text-secondary, #52666a);
+}
+.card {
+    width: 100%;
+    max-width: 420px;
+    background: var(--color-surface-primary, #ffffff);
+    border: 1px solid var(--color-border-subtle, #d5dfdf);
+    border-radius: var(--radius-xlarge, 16px);
+    padding: var(--spacing-24, 24px);
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-20, 20px);
+}
+
+/* Desktop */
+@media (min-width: 960px) {
+    .mobileShell {
+        display: none;
+    }
+
+    .desktopShell {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        background-color: var(--color-surface-background, #f7f9f9);
+    }
+
+    /* HEADER – pełna szerokość, białe tło */
+    .desktopHeader {
+        width: 100%;
+        background-color: var(--color-surface-primary, #ffffff);
+        border-bottom: 1px solid var(--color-border-subtle, #d5dfdf);
+    }
+
+    .desktopHeaderInner {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: var(--spacing-16, 16px) var(--spacing-32, 32px);
+        display: flex;
+        align-items: center;
+    }
+
+    .brandLogo {
+        display: inline-flex;
+        align-items: baseline;
+        font-size: var(--font-logo-size, 28px);
+        line-height: var(--font-logo-line-height, 36px);
+        font-weight: var(--font-logo-weight, 800);
+        letter-spacing: var(--font-logo-letter-spacing, -0.04em);
+        text-decoration: none;
+        cursor: pointer;
+    }
+
+    .brandLogoFirst {
+        color: var(--color-text-primary, #172c31);
+    }
+
+    .brandLogoSecond {
+        color: var(--color-brand-primary, #077b80);
+    }
+
+    /* MAIN */
+    .desktopMain {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        padding: var(--spacing-64, 64px) var(--spacing-32, 32px);
+    }
+
+    .desktopGrid {
+        width: 100%;
+        max-width: 1200px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 1.15fr 440px;
+        align-items: center;
+        gap: var(--spacing-64, 64px);
+    }
+
+    .marketingPanel {
+        display: flex;
+        flex-direction: column;
+        gap: var(--spacing-16, 16px);
+    }
+
+    .marketingTitle {
+        margin: 0;
+        font-size: var(--font-heading-h1-size, 40px);
+        line-height: var(--font-heading-h1-line-height, 48px);
+        font-weight: var(--font-heading-h1-weight, 700);
+        letter-spacing: var(--font-heading-h1-letter-spacing, -0.01em);
+        color: var(--color-text-primary, #172c31);
+    }
+
+    .marketingCopy {
+        margin: 0;
+        font-size: var(--font-body-medium-size, 16px);
+        line-height: var(--font-body-medium-line-height, 24px);
+        color: var(--color-text-secondary, #52666a);
+        max-width: 520px;
+    }
+
+    .desktopFormColumn {
+        display: flex;
+        flex-direction: column;
+        gap: var(--spacing-12, 12px);
+    }
+
+    /* FOOTER – pełna szerokość, miętowe tło */
+    .desktopFooter {
+        width: 100%;
+        background-color: var(--color-surface-brand-light, #e6f4f3);
+        border-top: 1px solid var(--color-border-subtle, #d5dfdf);
+    }
+
+    .desktopFooterInner {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: var(--spacing-48, 48px) var(--spacing-32, 32px) var(--spacing-24, 24px);
+        display: flex;
+        flex-direction: column;
+        gap: var(--spacing-40, 40px);
+    }
+
+    .footerTop {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: var(--spacing-48, 48px);
+    }
+
+    .footerBrand {
+        display: flex;
+        flex-direction: column;
+        gap: var(--spacing-12, 12px);
+        max-width: 340px;
+    }
+
+    .footerDescription {
+        margin: 0;
+        font-size: var(--font-body-small-size, 14px);
+        line-height: var(--font-body-small-line-height, 20px);
+        color: var(--color-text-secondary, #52666a);
+    }
+
+    .footerColumns {
+        display: flex;
+        gap: var(--spacing-96, 96px);
+    }
+
+    .footerColumn {
+        display: flex;
+        flex-direction: column;
+        gap: var(--spacing-10, 10px);
+    }
+
+    .footerColumnTitle {
+        margin: 0 0 var(--spacing-4, 4px) 0;
+        font-size: var(--font-label-medium-size, 14px);
+        line-height: var(--font-label-medium-line-height, 20px);
+        font-weight: var(--font-weight-semibold, 600);
+        color: var(--color-text-brand, #065d62);
+    }
+
+    .footerColumn a {
+        font-size: var(--font-body-small-size, 14px);
+        line-height: var(--font-body-small-line-height, 20px);
+        color: var(--color-text-secondary, #52666a);
+        text-decoration: none;
+    }
+
+    .footerColumn a:hover {
+        color: var(--color-text-primary, #172c31);
+        text-decoration: underline;
+    }
+
+    .footerBottom {
+        padding-top: var(--spacing-24, 24px);
+        border-top: 1px solid var(--color-border-subtle, #d5dfdf);
+        text-align: center;
+    }
+
+    .footerCopyright {
+        margin: 0;
+        font-size: var(--font-caption-default-size, 12px);
+        line-height: var(--font-caption-default-line-height, 16px);
+        color: var(--color-text-secondary, #52666a);
+    }
+}
