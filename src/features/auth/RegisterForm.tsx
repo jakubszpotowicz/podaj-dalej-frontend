@@ -8,68 +8,19 @@ import { mockRegister } from '../../services/auth.mock'
 import styles from './RegisterForm.module.css'
 import { AuthModeSwitch } from './AuthModeSwitch'
 import GoogleIcon from './GoogleIcon'
-
+import { validateRegister } from './authValidation'
+import type { AuthFieldErrors } from './authValidation'
 export interface RegisterFormProps {
     onSuccess?: (email: string) => void
     onGoogleLogin?: () => void
 }
-
-type RegisterFieldErrors = Partial<
-    Record<'username' | 'email' | 'password' | 'repeatPassword' | 'acceptTerms', string>
->
-
-const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
-
-function validateRegisterForm(values: {
-    username: string
-    email: string
-    password: string
-    repeatPassword: string
-    acceptTerms: boolean
-}): RegisterFieldErrors {
-    const errors: RegisterFieldErrors = {}
-    const username = values.username.trim()
-    const email = values.email.trim()
-
-    if (!username) {
-        errors.username = 'Nazwa użytkownika jest wymagana.'
-    } else if (username.length < 3) {
-        errors.username = 'Nazwa użytkownika musi mieć minimum 3 znaki.'
-    }
-
-    if (!email) {
-        errors.email = 'Adres e-mail jest wymagany.'
-    } else if (!EMAIL_REGEX.test(email)) {
-        errors.email = 'Podaj poprawny adres e-mail.'
-    }
-
-    if (!values.password) {
-        errors.password = 'Hasło jest wymagane.'
-    } else if (values.password.length < 8) {
-        errors.password = 'Hasło musi mieć minimum 8 znaków.'
-    }
-
-    if (!values.repeatPassword) {
-        errors.repeatPassword = 'Powtórz hasło.'
-    } else if (values.repeatPassword !== values.password) {
-        errors.repeatPassword = 'Hasła muszą być identyczne.'
-    }
-
-    if (!values.acceptTerms) {
-        errors.acceptTerms = 'Zaakceptuj regulamin i politykę prywatności.'
-    }
-
-    return errors
-}
-
 export function RegisterForm({ onSuccess, onGoogleLogin }: RegisterFormProps) {
     const [username, setUsername] = useState('')
     const [email, setEmail] = useState('')
     const [password, setPassword] = useState('')
     const [repeatPassword, setRepeatPassword] = useState('')
     const [acceptTerms, setAcceptTerms] = useState(false)
-
-    const [fieldErrors, setFieldErrors] = useState<RegisterFieldErrors>({})
+    const [fieldErrors, setFieldErrors] = useState<AuthFieldErrors>({})
     const [formError, setFormError] = useState<string | null>(null)
     const [isSubmitting, setIsSubmitting] = useState(false)
     const [isGoogleLoading, setIsGoogleLoading] = useState(false)
@@ -80,7 +31,7 @@ export function RegisterForm({ onSuccess, onGoogleLogin }: RegisterFormProps) {
         event.preventDefault()
         setFormError(null)
 
-        const errors = validateRegisterForm({
+        const errors = validateRegister({
             username,
             email,
             password,

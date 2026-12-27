@@ -5,12 +5,16 @@ export interface LoginValues {
 }
 
 export interface RegisterValues extends LoginValues {
+    username: string
+    repeatPassword: string
     acceptTerms: boolean
-    confirmPassword?: string
 }
 
 export type AuthFieldErrors = Partial<
-    Record<'email' | 'password' | 'acceptTerms' | 'confirmPassword', string>
+    Record<
+        'username' | 'email' | 'password' | 'repeatPassword' | 'acceptTerms',
+        string
+    >
 >
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
@@ -37,14 +41,34 @@ export function validateLogin(values: LoginValues): AuthFieldErrors {
 export function validateRegister(values: RegisterValues): AuthFieldErrors {
     const errors = validateLogin(values)
 
-    if (!values.confirmPassword) {
-        errors.confirmPassword = 'Potwierdzenie hasła jest wymagane.'
-    } else if (values.password !== values.confirmPassword) {
-        errors.confirmPassword = 'Hasła nie są identyczne.'
+    const username = values.username.trim()
+
+    if (!username) {
+        errors.username = 'Nazwa użytkownika jest wymagana.'
+    } else if (username.length < 3) {
+        errors.username = 'Nazwa użytkownika musi mieć minimum 3 znaki.'
+    }
+
+    if (!values.repeatPassword) {
+        errors.repeatPassword = 'Powtórz hasło.'
+    } else if (values.repeatPassword !== values.password) {
+        errors.repeatPassword = 'Hasła muszą być identyczne.'
     }
 
     if (!values.acceptTerms) {
-        errors.acceptTerms = 'Zaakceptuj regulamin, aby utworzyć konto.'
+        errors.acceptTerms = 'Zaakceptuj regulamin i politykę prywatności.'
+    }
+
+    return errors
+}
+export function validateEmail(email: string): AuthFieldErrors {
+    const errors: AuthFieldErrors = {}
+    const normalizedEmail = email.trim()
+
+    if (!normalizedEmail) {
+        errors.email = 'Adres e-mail jest wymagany.'
+    } else if (!EMAIL_REGEX.test(normalizedEmail)) {
+        errors.email = 'Podaj poprawny adres e-mail.'
     }
 
     return errors

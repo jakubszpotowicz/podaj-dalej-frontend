@@ -59,3 +59,16 @@ export async function mockRegister(
         accessToken: `mock-register-token-${data.password.length}`,
     }
 }
+
+export async function mockForgotPassword(email: string): Promise<void> {
+    await delay(600)
+
+    const normalizedEmail = email.trim().toLowerCase()
+
+    if (!normalizedEmail) {
+        throw new Error('Adres e-mail jest wymagany.')
+    }
+
+    // Mock: symulacja przyjęcia prośby o reset hasła.
+    console.info(`Mock: prośba o reset hasła dla ${normalizedEmail}`)
+}
