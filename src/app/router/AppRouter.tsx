@@ -7,7 +7,7 @@ import RegisterPage from '../../pages/RegisterPage'
 import ItemDetailsPage from '../../pages/ItemDetailsPage'
 import CreateItemPage from '../../pages/CreateItemPage'
 import NotFoundPage from '../../pages/NotFoundPage'
-
+import ForgotPasswordPage from '../../pages/ForgotPasswordPage'
 import { ROUTES } from './routes'
 
 export default function AppRouter() {
@@ -19,6 +19,7 @@ export default function AppRouter() {
             <Route path={ROUTES.itemDetails} element={<ItemDetailsPage />} />
             <Route path={ROUTES.createItem} element={<CreateItemPage />} />
             <Route path="*" element={<NotFoundPage />} />
+            <Route path={ROUTES.forgotPassword} element={<ForgotPasswordPage />} />
         </Routes>
     )
 }
