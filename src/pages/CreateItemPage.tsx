@@ -1,3 +1,9 @@
+import { ListingForm } from '../features/listings/ListingForm';
+
 export default function CreateItemPage() {
-  return <h1>Dodaj ogłoszenie</h1>
+  return (
+      <main>
+        <ListingForm />
+      </main>
+  );
 }
