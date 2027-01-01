@@ -1,0 +1,140 @@
+.card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    background-color: var(--color-surface-primary);
+    border: 1px solid var(--color-border-subtle);
+    border-radius: var(--radius-large);
+    overflow: hidden;
+}
+
+.media {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    background-color: var(--color-surface-brand-light);
+}
+
+.image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.badge {
+    position: absolute;
+    top: var(--spacing-12);
+    left: var(--spacing-12);
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-start;
+    min-height: var(--spacing-24);
+    padding: var(--spacing-4) var(--spacing-8);
+    color: var(--color-text-inverse);
+    border: 1px solid transparent;
+    border-radius: var(--radius-medium);
+    font-family: var(--font-family);
+    font-size: var(--font-label-small-size);
+    font-weight: var(--font-label-small-weight);
+    line-height: var(--font-label-small-line-height);
+    letter-spacing: var(--font-label-small-letter-spacing);
+}
+
+.give {
+    background-color: var(--color-mode-give);
+}
+
+.swap {
+    background-color: var(--color-mode-swap);
+}
+
+.rent {
+    background-color: var(--color-mode-rent);
+}
+
+.favoriteButton {
+    position: absolute;
+    top: var(--spacing-12);
+    right: var(--spacing-12);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--size-icon-button-small);
+    height: var(--size-icon-button-small);
+    border: 1px solid var(--color-border-subtle);
+    border-radius: var(--radius-full);
+    background-color: var(--color-surface-primary);
+    color: var(--color-text-primary);
+    font-size: var(--font-body-large-size);
+    line-height: 1;
+}
+
+.favoriteButton[aria-pressed='true'] {
+    color: var(--color-brand-primary);
+    border-color: var(--color-brand-primary);
+}
+
+.body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-8);
+    flex: 1;
+    padding: var(--spacing-16);
+}
+
+.category {
+    color: var(--color-text-secondary);
+    font-size: var(--font-caption-default-size);
+    line-height: var(--font-caption-default-line-height);
+}
+
+.title {
+    margin: 0;
+    color: var(--color-text-primary);
+    font-size: var(--font-heading-mobile-h4-size);
+    line-height: var(--font-heading-mobile-h4-line-height);
+    font-weight: var(--font-heading-mobile-h4-weight);
+    overflow-wrap: anywhere;
+}
+
+.meta {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-4);
+    color: var(--color-text-secondary);
+    font-size: var(--font-body-small-size);
+    line-height: var(--font-body-small-line-height);
+}
+
+.cta {
+    margin-top: auto;
+    text-decoration: none;
+}
+
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: var(--spacing-40);
+    padding: var(--spacing-8) var(--spacing-16);
+    border: 1px solid transparent;
+    border-radius: var(--radius-medium);
+    font-family: var(--font-family);
+    font-size: var(--font-button-default-size);
+    font-weight: var(--font-button-default-weight);
+    line-height: var(--font-button-default-line-height);
+    cursor: pointer;
+}
+
+.primary {
+    background-color: var(--color-brand-primary);
+    color: var(--color-text-inverse);
+}
+
+.primary:hover {
+    background-color: var(--color-brand-hover);
+}
+
+.primary:active {
+    background-color: var(--color-brand-active);
+}

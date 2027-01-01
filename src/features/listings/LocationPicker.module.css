@@ -1,0 +1,64 @@
+.wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-12);
+    width: 100%;
+}
+
+.addressRow {
+    display: flex;
+    align-items: flex-end;
+    gap: var(--spacing-12);
+}
+
+.addressRow > :first-child {
+    flex: 1;
+    min-width: 0;
+}
+
+.mapBox {
+    position: relative;
+    width: 100%;
+    min-height: 200px;
+    overflow: hidden;
+    border: 1px solid var(--color-border-subtle);
+    border-radius: var(--radius-large);
+    background-color: var(--color-surface-background);
+    cursor: crosshair;
+}
+
+.mapBox:disabled {
+    cursor: not-allowed;
+}
+
+.pinBadge {
+    position: absolute;
+    left: var(--spacing-12);
+    bottom: var(--spacing-12);
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-8);
+    padding: var(--spacing-8) var(--spacing-12);
+    color: var(--color-text-primary);
+    background: var(--color-surface-primary);
+    border: 1px solid var(--color-border-subtle);
+    border-radius: var(--radius-medium);
+    font-size: var(--font-body-small-size);
+}
+
+.privacyNote {
+    margin: 0;
+    color: var(--color-text-secondary);
+    font-size: var(--font-caption-default-size);
+}
+
+@media (max-width: 767px) {
+    .addressRow {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .mapBox {
+        min-height: 170px;
+    }
+}

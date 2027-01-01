@@ -1,0 +1,151 @@
+/* Podaj Dalej – Global styles */
+
+@import '@fontsource/inter/400.css';
+@import '@fontsource/inter/600.css';
+@import '@fontsource/inter/700.css';
+@import '@fontsource/inter/800.css';
+
+@import './tokens.css';
+
+/* ==============================
+   RESET
+   ============================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-family);
+  font-size: var(--font-body-medium-size);
+  font-weight: var(--font-body-medium-weight);
+  line-height: var(--font-body-medium-line-height);
+  letter-spacing: var(--font-body-medium-letter-spacing);
+  color: var(--color-text-primary);
+  background-color: var(--color-surface-background);
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* ==============================
+   TYPOGRAPHY – MOBILE FIRST
+   ============================== */
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+
+h1 {
+  font-size: var(--font-heading-mobile-h1-size);
+  line-height: var(--font-heading-mobile-h1-line-height);
+  font-weight: var(--font-heading-mobile-h1-weight);
+  letter-spacing: var(--font-heading-mobile-h1-letter-spacing);
+}
+
+h2 {
+  font-size: var(--font-heading-mobile-h2-size);
+  line-height: var(--font-heading-mobile-h2-line-height);
+  font-weight: var(--font-heading-mobile-h2-weight);
+  letter-spacing: var(--font-heading-mobile-h2-letter-spacing);
+}
+
+h3 {
+  font-size: var(--font-heading-mobile-h3-size);
+  line-height: var(--font-heading-mobile-h3-line-height);
+  font-weight: var(--font-heading-mobile-h3-weight);
+  letter-spacing: var(--font-heading-mobile-h3-letter-spacing);
+}
+
+h4 {
+  font-size: var(--font-heading-mobile-h4-size);
+  line-height: var(--font-heading-mobile-h4-line-height);
+  font-weight: var(--font-heading-mobile-h4-weight);
+  letter-spacing: var(--font-heading-mobile-h4-letter-spacing);
+}
+
+/* ==============================
+   INTERACTIVE ELEMENTS
+   ============================== */
+
+a {
+  color: var(--color-text-brand);
+}
+
+button:not(:disabled) {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+/* ==============================
+   ACCESSIBILITY – FOCUS
+   ============================== */
+
+:focus-visible {
+  outline: var(--spacing-2) solid var(--color-brand-primary);
+  outline-offset: var(--spacing-2);
+}
+
+/* ==============================
+   RESPONSIVE BREAKPOINTS
+
+   Mobile: 360px+
+   Tablet: 768px+
+   Desktop: 1280px+
+   ============================== */
+
+/* Desktop typography */
+
+@media (min-width: 1280px) {
+  h1 {
+    font-size: var(--font-heading-h1-size);
+    line-height: var(--font-heading-h1-line-height);
+    font-weight: var(--font-heading-h1-weight);
+    letter-spacing: var(--font-heading-h1-letter-spacing);
+  }
+
+  h2 {
+    font-size: var(--font-heading-h2-size);
+    line-height: var(--font-heading-h2-line-height);
+    font-weight: var(--font-heading-h2-weight);
+    letter-spacing: var(--font-heading-h2-letter-spacing);
+  }
+
+  h3 {
+    font-size: var(--font-heading-h3-size);
+    line-height: var(--font-heading-h3-line-height);
+    font-weight: var(--font-heading-h3-weight);
+    letter-spacing: var(--font-heading-h3-letter-spacing);
+  }
+
+  h4 {
+    font-size: var(--font-heading-h4-size);
+    line-height: var(--font-heading-h4-line-height);
+    font-weight: var(--font-heading-h4-weight);
+    letter-spacing: var(--font-heading-h4-letter-spacing);
+  }
+}
