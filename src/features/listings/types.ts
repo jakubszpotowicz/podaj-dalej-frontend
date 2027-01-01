@@ -80,7 +80,7 @@ export interface ListingPayload {
     condition: ItemCondition | null;
     status: Extract<ListingStatus, 'draft' | 'active'>;
     keptPhotoIds: string[];
-    newPhotos: File[];
+    newPhotoIds: string[];
     location: LocationValue;
     mode: ListingMode;
     swap?: {

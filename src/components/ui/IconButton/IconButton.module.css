@@ -16,9 +16,9 @@
   cursor: pointer;
 
   transition:
-    background-color 150ms ease,
-    border-color 150ms ease,
-    color 150ms ease;
+          background-color 150ms ease,
+          border-color 150ms ease,
+          color 150ms ease;
 }
 
 /* ==============================

@@ -3,6 +3,7 @@ import { Button } from '../../components/ui/Button';
 import { Input } from '../../components/ui/Input';
 import { Select } from '../../components/ui/Select';
 import { Textarea } from '../../components/ui/Textarea';
+
 import {
     DEFAULT_CATEGORIES,
     EMPTY_LISTING_FORM_VALUES,
@@ -26,7 +27,7 @@ import type {
     ListingPayload,
 } from './types';
 import styles from './ListingForm.module.css';
-
+import { uploadPhotos } from '../../services/photos.api';
 interface ListingFormProps {
     initialValues?: ListingFormValues;
     onSubmit?: (payload: ListingPayload) => void | Promise<void>;
@@ -107,11 +108,18 @@ export function ListingForm({
             return;
         }
 
-        const payload = toListingPayload(values, mode);
         setIsSubmitting(true);
 
         try {
+            const payload = toListingPayload(values, mode);
+
             if (onSubmit) {
+                if (values.newPhotos.length > 0) {
+                    const uploadedPhotos = await uploadPhotos(values.newPhotos);
+
+                    payload.newPhotoIds = uploadedPhotos.map((photo) => photo.id);
+                }
+
                 await onSubmit(payload);
             } else {
                 console.info('Listing payload:', payload);

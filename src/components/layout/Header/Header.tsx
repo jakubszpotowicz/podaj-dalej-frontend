@@ -29,6 +29,29 @@ const formatBadge = (count?: number) => {
     return count > 99 ? '99+' : String(count);
 };
 
+interface BrandLogoProps {
+    onClick?: () => void;
+}
+
+function BrandLogo({ onClick }: BrandLogoProps) {
+    return (
+        <Link
+            to="/"
+            className={styles.brandLogo}
+            aria-label="Podaj Dalej – strona główna"
+            onClick={(event) => {
+                if (!onClick) return;
+
+                event.preventDefault();
+                onClick();
+            }}
+        >
+            <span className={styles.brandLogoFirst}>podaj</span>
+            <span className={styles.brandLogoSecond}>dalej</span>
+        </Link>
+    );
+}
+
 export const Header: React.FC<HeaderProps> = ({
                                                   activeRoute,
                                                   unreadChatCount = 0,
@@ -43,29 +66,10 @@ export const Header: React.FC<HeaderProps> = ({
     const chatBadge = formatBadge(unreadChatCount);
     const notificationsBadge = formatBadge(unreadNotificationsCount);
 
-    function BrandLogo() {
-        return (
-            <Link
-                to="/"
-                className={styles.brandLogo}
-                aria-label="Podaj Dalej – strona główna"
-                onClick={(event) => {
-                    if (!onLogoClick) return;
-
-                    event.preventDefault();
-                    onLogoClick();
-                }}
-            >
-                <span className={styles.brandLogoFirst}>podaj</span>
-                <span className={styles.brandLogoSecond}>dalej</span>
-            </Link>
-        );
-    }
-
     return (
         <header className={styles.header}>
             <div className={styles.inner}>
-                <BrandLogo />
+                <BrandLogo onClick={onLogoClick} />
 
                 <nav
                     className={styles.nav}
@@ -99,7 +103,7 @@ export const Header: React.FC<HeaderProps> = ({
                                     strokeWidth="2"
                                     strokeLinecap="round"
                                     strokeLinejoin="round"
-                                    stroke="#172C31"
+                                    stroke="currentColor"
                                 />
                             </svg>
                         </span>
@@ -134,7 +138,7 @@ export const Header: React.FC<HeaderProps> = ({
                                     strokeWidth="2"
                                     strokeLinecap="round"
                                     strokeLinejoin="round"
-                                    stroke="#172C31"
+                                    stroke="currentColor"
                                 />
                             </svg>
 
@@ -166,9 +170,10 @@ export const Header: React.FC<HeaderProps> = ({
                     >
                         <span className={styles.iconWrap}>
                             <UserRound
-                                size={26}
-                                strokeWidth={2}
-                                color="#172C31"
+                                className={styles.profileIcon}
+                                size={30}
+                                strokeWidth={1.8}
+                                color="currentColor"
                                 aria-hidden="true"
                             />
                         </span>
@@ -205,14 +210,14 @@ export const Header: React.FC<HeaderProps> = ({
                                     strokeWidth="2"
                                     strokeLinecap="round"
                                     strokeLinejoin="round"
-                                    stroke="#172C31"
+                                    stroke="currentColor"
                                 />
                                 <path
                                     d="M10.6906 23.6668C10.9247 24.0721 11.2613 24.4087 11.6667 24.6428C12.0721 24.8768 12.5319 25 13 25C13.4681 25 13.9279 24.8768 14.3333 24.6428C14.7387 24.4087 15.0753 24.0721 15.3094 23.6668"
                                     strokeWidth="2"
                                     strokeLinecap="round"
                                     strokeLinejoin="round"
-                                    stroke="#172C31"
+                                    stroke="currentColor"
                                 />
                             </svg>
 
@@ -229,7 +234,6 @@ export const Header: React.FC<HeaderProps> = ({
                             Powiadomienia
                         </span>
                     </button>
-
 
                     <button
                         type="button"

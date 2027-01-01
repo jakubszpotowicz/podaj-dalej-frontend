@@ -5,7 +5,7 @@ import { Link } from 'react-router-dom'
 
 import { Input } from '../components/ui/Input'
 import { Button } from '../components/ui/Button'
-import { mockForgotPassword } from '../services/auth.mock'
+import { forgotPassword } from '../services/auth.api'
 import { validateEmail } from '../features/auth/authValidation'
 
 import { DesktopLoginLayout } from '../features/auth/DesktopLoginLayout'
@@ -35,7 +35,7 @@ export default function ForgotPasswordPage() {
         setIsSubmitting(true)
 
         try {
-            await mockForgotPassword(email)
+            await forgotPassword(email)
             setIsSuccess(true)
         } catch (error) {
             setFormError(
@@ -62,7 +62,7 @@ export default function ForgotPasswordPage() {
                 <>
                     <p className={styles.footerText} role="status">
                         Prośba o reset hasła została przyjęta.
-                        To jest wiadomość testowa — mock nie wysyła prawdziwego e-maila.
+                        Jeśli konto istnieje, otrzymasz wiadomość z linkiem do zmiany hasła.
                     </p>
 
                     <Link to="/login" className={styles.footerLink}>

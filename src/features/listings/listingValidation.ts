@@ -259,7 +259,7 @@ export function toListingPayload(
         condition: values.condition || null,
         status: submitMode === 'draft' ? 'draft' : 'active',
         keptPhotoIds: values.existingPhotos.map((p) => p.id),
-        newPhotos: values.newPhotos,
+        newPhotoIds: [],
         location: {
             label: values.location.label.trim(),
             lat: values.location.lat,

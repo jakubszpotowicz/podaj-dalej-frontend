@@ -9,7 +9,8 @@ import NotFoundPage from '../../pages/NotFoundPage';
 import ForgotPasswordPage from '../../pages/ForgotPasswordPage';
 import { MainLayout } from '../../components/layout/MainLayout';
 import { ROUTES } from './routes';
-
+import ConfirmEmailPage from '../../pages/ConfirmEmailPage';
+import ResetPasswordPage from '../../pages/ResetPasswordPage';
 export default function AppRouter() {
     return (
         <Routes>
@@ -18,10 +19,11 @@ export default function AppRouter() {
                 <Route path={ROUTES.itemDetails} element={<ItemDetailsPage />} />
                 <Route path={ROUTES.createItem} element={<CreateItemPage />} />
             </Route>
-
+            <Route path={ROUTES.confirmEmail} element={<ConfirmEmailPage />} />
             <Route path={ROUTES.login} element={<LoginPage />} />
             <Route path={ROUTES.register} element={<RegisterPage />} />
             <Route path={ROUTES.forgotPassword} element={<ForgotPasswordPage />} />
+            <Route path={ROUTES.resetPassword} element={<ResetPasswordPage />} />
             <Route path="*" element={<NotFoundPage />} />
         </Routes>
     );

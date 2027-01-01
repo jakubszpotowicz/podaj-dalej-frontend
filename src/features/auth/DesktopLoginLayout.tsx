@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
+import { SiteFooter } from '../../components/layout/SiteFooter'
 import styles from '../../pages/LoginPage.module.css'
 
 interface DesktopLoginLayoutProps {
@@ -50,47 +51,7 @@ export function DesktopLoginLayout({ children }: DesktopLoginLayoutProps) {
                 </div>
             </main>
 
-            <footer className={styles.desktopFooter}>
-                <div className={styles.desktopFooterInner}>
-                    <div className={styles.footerTop}>
-                        <div className={styles.footerBrand}>
-                            <BrandLogo />
-                            <p className={styles.footerDescription}>
-                                Miejsce, w którym możesz oddawać, wymieniać i
-                                wypożyczać przedmioty. Prościej, bliżej i po swojemu.
-                            </p>
-                        </div>
-
-                        <div className={styles.footerColumns}>
-                            <nav
-                                className={styles.footerColumn}
-                                aria-label="Platforma"
-                            >
-                                <h3 className={styles.footerColumnTitle}>Platforma</h3>
-                                <Link to="/ogloszenia">Przeglądaj ogłoszenia</Link>
-                                <Link to="/dodaj">Dodaj przedmiot</Link>
-                                <Link to="/jak-to-dziala">Jak to działa?</Link>
-                            </nav>
-
-                            <nav
-                                className={styles.footerColumn}
-                                aria-label="Informacje"
-                            >
-                                <h3 className={styles.footerColumnTitle}>Informacje</h3>
-                                <Link to="/regulamin">Regulamin</Link>
-                                <Link to="/prywatnosc">Polityka prywatności</Link>
-                                <Link to="/kontakt">Kontakt</Link>
-                            </nav>
-                        </div>
-                    </div>
-
-                    <div className={styles.footerBottom}>
-                        <p className={styles.footerCopyright}>
-                            © 2026 Podaj Dalej. Wszelkie prawa zastrzeżone.
-                        </p>
-                    </div>
-                </div>
-            </footer>
+            <SiteFooter />
         </div>
     )
 }

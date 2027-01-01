@@ -9,7 +9,7 @@ export function RegisterPage() {
     const handleSuccess = (email: string) => {
         navigate('/login', {
             state: {
-                message: `Zarejestrowano konto dla ${email}. Możesz się teraz zalogować.`,
+                message: `Konto dla ${email} zostało utworzone. Sprawdź pocztę i kliknij link aktywacyjny, aby potwierdzić swój adres e-mail.`,
             },
         })
     }

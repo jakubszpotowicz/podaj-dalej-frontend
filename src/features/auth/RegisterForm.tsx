@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom'
 import { Input } from '../../components/ui/Input'
 import { Button } from '../../components/ui/Button'
 import { Checkbox } from '../../components/ui/Checkbox'
-import { mockRegister } from '../../services/auth.mock'
+import { register } from '../../services/auth.api'
 import styles from './RegisterForm.module.css'
 import { AuthModeSwitch } from './AuthModeSwitch'
 import GoogleIcon from './GoogleIcon'
@@ -43,13 +43,13 @@ export function RegisterForm({ onSuccess, onGoogleLogin }: RegisterFormProps) {
 
         setIsSubmitting(true)
         try {
-            const response = await mockRegister({
-                username,
-                email,
+            await register({
+                username: username.trim(),
+                email: email.trim().toLowerCase(),
                 password,
             })
 
-            onSuccess?.(response.user.email)
+            onSuccess?.(email.trim().toLowerCase())
 
         } catch (error) {
             setFormError(

@@ -6,6 +6,8 @@ describe('App', () => {
   it('renders the application heading', () => {
     render(<App />)
 
-    expect(screen.getByRole('heading', { name: 'Podaj Dalej' })).toBeInTheDocument()
+    expect(
+        screen.getByRole('heading', { name: /Nie potrzebujesz\?Podaj dalej\./i }),
+    ).toBeInTheDocument()
   })
 })

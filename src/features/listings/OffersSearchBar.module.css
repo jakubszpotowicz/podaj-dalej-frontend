@@ -1,0 +1,110 @@
+.form {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-12);
+    padding: var(--spacing-16);
+    background-color: var(--color-surface-primary);
+    border: 1px solid var(--color-border-subtle);
+    border-radius: var(--radius-large);
+}
+
+.wrapper {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: var(--spacing-4);
+    min-width: 0;
+    min-height: 64px;
+    padding: var(--spacing-8) var(--spacing-16);
+    background-color: var(--color-surface-primary);
+    border: 1px solid var(--color-border-interactive);
+    border-radius: var(--radius-large);
+    transition: border-color 150ms ease;
+}
+
+.queryField {
+    flex: 1.75 1 0;
+}
+
+.locationField {
+    flex: 1 1 0;
+}
+
+.wrapper:focus-within {
+    border-color: var(--color-brand-primary);
+    outline: var(--spacing-2) solid var(--color-brand-primary);
+    outline-offset: var(--spacing-2);
+}
+
+.label {
+    color: var(--color-text-primary);
+    font-size: var(--font-label-medium-size);
+    font-weight: var(--font-label-medium-weight);
+    line-height: var(--font-label-medium-line-height);
+}
+
+.field {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+}
+
+.input {
+    flex: 1;
+    min-width: 0;
+    padding: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--color-text-primary);
+    font-size: var(--font-body-small-size);
+    line-height: var(--font-body-small-line-height);
+}
+
+.input::placeholder {
+    color: var(--color-text-secondary);
+    opacity: 1;
+}
+
+.submit {
+    min-height: 46px;
+    padding: var(--spacing-8) var(--spacing-24);
+    flex-shrink: 0;
+    border: 1px solid transparent;
+    border-radius: var(--radius-medium);
+    background-color: var(--color-brand-primary);
+    color: var(--color-text-inverse);
+    font-size: var(--font-button-default-size);
+    font-weight: var(--font-button-default-weight);
+}
+
+.submit:hover:not(:disabled) {
+    background-color: var(--color-brand-hover);
+}
+
+/* Mobile jak w Figmie: 1 pole + przycisk w jednym rzędzie */
+@media (max-width: 767px) {
+    .form {
+        flex-direction: row;
+        align-items: center;
+        gap: var(--spacing-8);
+        padding: var(--spacing-12);
+    }
+
+    .label,
+    .locationField {
+        display: none;
+    }
+
+    .queryField {
+        flex: 1 1 0;
+        min-height: var(--spacing-40);
+        padding: var(--spacing-4) var(--spacing-12);
+        border-radius: var(--radius-medium);
+    }
+
+    .submit {
+        min-height: var(--spacing-40);
+        padding: var(--spacing-8) var(--spacing-16);
+    }
+}

@@ -5,10 +5,11 @@ import { Input } from '../../components/ui/Input'
 import { Button } from '../../components/ui/Button'
 import { validateLogin } from './authValidation'
 import type { AuthFieldErrors } from './authValidation'
-import { mockLogin } from '../../services/auth.mock'
+import { login } from '../../services/auth.api'
 import styles from './LoginForm.module.css'
 import { AuthModeSwitch } from './AuthModeSwitch'
 import GoogleIcon from './GoogleIcon'
+import { ApiError } from '../../services/apiErrors'
 export interface LoginFormProps {
     onSuccess?: (email: string) => void
     onGoogleLogin?: () => void
@@ -35,13 +36,29 @@ export function LoginForm({ onSuccess, onGoogleLogin }: LoginFormProps) {
 
         setIsSubmitting(true)
         try {
-            const response = await mockLogin(email, password)
+            const response = await login({ email, password })
             onSuccess?.(response.user.email)
         } catch (error) {
-            setFormError(
-                error instanceof Error ? error.message : 'Nie udało się zalogować. Spróbuj ponownie.',
-            )
-        } finally {
+            if (error instanceof ApiError) {
+                if (error.status === 401) {
+                    setFormError('Nieprawidłowy adres e-mail lub hasło.')
+                } else if (error.status === 403) {
+                    setFormError(
+                        error.title ||
+                        'Logowanie jest niedostępne. Sprawdź status swojego konta.',
+                    )
+                } else {
+                    setFormError(error.message)
+                }
+            } else {
+                setFormError(
+                    error instanceof Error
+                        ? error.message
+                        : 'Nie udało się zalogować. Spróbuj ponownie.',
+                )
+            }
+        }
+    finally {
             setIsSubmitting(false)
         }
     }
