@@ -6,7 +6,6 @@ import { Input } from '../../components/ui/Input'
 import { Button } from '../../components/ui/Button'
 import { validateLogin } from './authValidation'
 import type { AuthFieldErrors } from './authValidation'
-import { login } from '../../services/auth.api'
 import styles from './LoginForm.module.css'
 import { AuthModeSwitch } from './AuthModeSwitch'
 import GoogleIcon from './GoogleIcon'
@@ -20,7 +19,7 @@ export interface LoginFormProps {
 }
 
 export function LoginForm({ onSuccess, onGoogleLogin }: LoginFormProps) {
-    const { refreshUser } = useAuth()
+    const { signIn } = useAuth()
 
     const [email, setEmail] = useState('')
     const [password, setPassword] = useState('')
@@ -44,9 +43,7 @@ export function LoginForm({ onSuccess, onGoogleLogin }: LoginFormProps) {
         setIsSubmitting(true)
 
         try {
-            const response = await login({ email, password })
-
-            await refreshUser()
+            const response = await signIn({ email, password })
 
             onSuccess?.(response.user.email)
         } catch (error) {

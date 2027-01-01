@@ -19,6 +19,18 @@ export type AuthFieldErrors = Partial<
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
+export function validatePassword(password: string): string | undefined {
+    if (!password) {
+        return 'Hasło jest wymagane.'
+    }
+
+    if (password.length < 8) {
+        return 'Hasło musi mieć minimum 8 znaków.'
+    }
+
+    return undefined
+}
+
 export function validateLogin(values: LoginValues): AuthFieldErrors {
     const errors: AuthFieldErrors = {}
     const email = values.email.trim()
@@ -29,10 +41,10 @@ export function validateLogin(values: LoginValues): AuthFieldErrors {
         errors.email = 'Podaj poprawny adres e-mail.'
     }
 
-    if (!values.password) {
-        errors.password = 'Hasło jest wymagane.'
-    } else if (values.password.length < 8) {
-        errors.password = 'Hasło musi mieć minimum 8 znaków.'
+    const passwordError = validatePassword(values.password)
+
+    if (passwordError) {
+        errors.password = passwordError
     }
 
     return errors
@@ -61,6 +73,28 @@ export function validateRegister(values: RegisterValues): AuthFieldErrors {
 
     return errors
 }
+
+export function validatePasswordReset(
+    password: string,
+    repeatPassword: string,
+): AuthFieldErrors {
+    const errors: AuthFieldErrors = {}
+
+    const passwordError = validatePassword(password)
+
+    if (passwordError) {
+        errors.password = passwordError
+    }
+
+    if (!repeatPassword) {
+        errors.repeatPassword = 'Powtórz hasło.'
+    } else if (repeatPassword !== password) {
+        errors.repeatPassword = 'Hasła muszą być identyczne.'
+    }
+
+    return errors
+}
+
 export function validateEmail(email: string): AuthFieldErrors {
     const errors: AuthFieldErrors = {}
     const normalizedEmail = email.trim()

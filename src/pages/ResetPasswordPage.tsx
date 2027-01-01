@@ -6,14 +6,13 @@ import { Link, useSearchParams } from 'react-router-dom'
 import { Input } from '../components/ui/Input'
 import { Button } from '../components/ui/Button'
 import { resetPassword } from '../services/auth.api'
-import { validateRegister } from '../features/auth/authValidation'
 
 import { DesktopLoginLayout } from '../features/auth/DesktopLoginLayout'
 import { MobileLoginLayout } from '../features/auth/MobileLoginLayout'
 
 import styles from '../features/auth/LoginForm.module.css'
 import pageStyles from './LoginPage.module.css'
-
+import { validatePasswordReset } from '../features/auth/authValidation'
 export default function ResetPasswordPage() {
     const [searchParams] = useSearchParams()
     const userId = searchParams.get('userId') ?? ''
@@ -33,13 +32,7 @@ export default function ResetPasswordPage() {
         event.preventDefault()
         setFormError(null)
 
-        const errors = validateRegister({
-            username: 'reset',
-            email: 'reset@example.com',
-            password,
-            repeatPassword,
-            acceptTerms: true,
-        })
+        const errors = validatePasswordReset(password, repeatPassword)
 
         setFieldErrors({
             password: errors.password,

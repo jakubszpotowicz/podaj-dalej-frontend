@@ -4,9 +4,14 @@ import {
     useState,
     type ReactNode,
 } from 'react'
-import type { CurrentUser } from '../../../services/auth.api'
+import type {
+    AuthResponse,
+    CurrentUser,
+    LoginRequest,
+} from '../../../services/auth.api'
 import {
     getMe,
+    login as apiLogin,
     logout as apiLogout,
 } from '../../../services/auth.api'
 import { clearAccessToken } from '../../../services/sessionToken'
@@ -16,6 +21,17 @@ import { AuthContext } from './authContextData'
 export function AuthProvider({ children }: { children: ReactNode }) {
     const [user, setUser] = useState<CurrentUser | null>(null)
     const [isLoading, setIsLoading] = useState(true)
+
+    const signIn = useCallback(
+        async (data: LoginRequest): Promise<AuthResponse> => {
+            const response = await apiLogin(data)
+
+            setUser(response.user)
+
+            return response
+        },
+        [],
+    )
 
     const refreshUser = useCallback(async () => {
         try {
@@ -52,7 +68,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
     return (
         <AuthContext.Provider
-            value={{ user, isLoading, refreshUser, logout }}
+            value={{
+                user,
+                isLoading,
+                signIn,
+                refreshUser,
+                logout,
+            }}
         >
             {children}
         </AuthContext.Provider>
