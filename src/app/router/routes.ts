@@ -7,4 +7,5 @@ export const ROUTES = {
     resetPassword: '/reset-password',
     itemDetails: '/items/:id',
     createItem: '/items/new',
+    itemEdit: '/items/:id/edit',
 } as const

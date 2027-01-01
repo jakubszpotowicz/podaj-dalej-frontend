@@ -28,8 +28,10 @@ import type {
 } from './types';
 import styles from './ListingForm.module.css';
 import { uploadPhotos } from '../../services/photos.api';
+
 interface ListingFormProps {
     initialValues?: ListingFormValues;
+    formMode?: 'create' | 'edit';
     onSubmit?: (payload: ListingPayload) => void | Promise<void>;
     onGeocode?: (
         query: string,
@@ -42,19 +44,29 @@ const createDefaultRentalRange = (): DateRange => ({
     to: '',
 });
 
+const prepareInitialValues = (
+    values: ListingFormValues,
+): ListingFormValues => {
+    if (values.mode === 'rent' && values.rentalRanges.length === 0) {
+        return {
+            ...values,
+            rentalRanges: [createDefaultRentalRange()],
+        };
+    }
+
+    return values;
+};
+
 export function ListingForm({
                                 initialValues = EMPTY_LISTING_FORM_VALUES,
+                                formMode = 'create',
                                 onSubmit,
                                 onGeocode,
                             }: ListingFormProps) {
     const [values, setValues] = useState<ListingFormValues>(() =>
-        initialValues.mode === 'rent' && initialValues.rentalRanges.length === 0
-            ? {
-                ...initialValues,
-                rentalRanges: [createDefaultRentalRange()],
-            }
-            : initialValues,
+        prepareInitialValues(initialValues),
     );
+
     const [errors, setErrors] = useState<ListingFormErrors>({});
     const [photoError, setPhotoError] = useState<string>();
     const [isSubmitting, setIsSubmitting] = useState(false);
@@ -108,29 +120,36 @@ export function ListingForm({
             return;
         }
 
+        if (!onSubmit) {
+            setFeedback(
+                'Formularz jest poprawny, ale zapis oferty nie jest jeszcze dostępny.',
+            );
+            return;
+        }
+
         setIsSubmitting(true);
 
         try {
             const payload = toListingPayload(values, mode);
 
-            if (onSubmit) {
-                if (values.newPhotos.length > 0) {
-                    const uploadedPhotos = await uploadPhotos(values.newPhotos);
-                    payload.newPhotoIds = uploadedPhotos.map((photo) => photo.id);
-                }
-
-                await onSubmit(payload);
-            } else {
-                console.info('Listing payload:', payload);
+            if (values.newPhotos.length > 0) {
+                const uploadedPhotos = await uploadPhotos(values.newPhotos);
+                payload.newPhotoIds = uploadedPhotos.map((photo) => photo.id);
             }
 
+            await onSubmit(payload);
+
             setFeedback(
-                mode === 'draft'
-                    ? 'Szkic jest poprawny i gotowy do podłączenia zapisu.'
-                    : 'Oferta jest poprawna i gotowa do podłączenia publikacji.',
+                formMode === 'edit'
+                    ? 'Zmiany zostały przekazane do zapisania.'
+                    : mode === 'draft'
+                        ? 'Szkic został przekazany do zapisania.'
+                        : 'Oferta została przekazana do publikacji.',
             );
         } catch {
-            setFeedback('Nie udało się przetworzyć oferty. Spróbuj ponownie.');
+            setFeedback(
+                'Nie udało się przetworzyć oferty. Spróbuj ponownie.',
+            );
         } finally {
             setIsSubmitting(false);
         }
@@ -167,7 +186,10 @@ export function ListingForm({
             />
 
             <section className={styles.section}>
-                <h2 className={styles.sectionTitle}>Zdjęcia przedmiotu*</h2>
+                <h2 className={styles.sectionTitle}>
+                    Zdjęcia przedmiotu*
+                </h2>
+
                 <p className={styles.description}>
                     Dodaj od 1 do 8 zdjęć. Maksymalny rozmiar jednego pliku to 10 MB.
                 </p>
@@ -183,6 +205,7 @@ export function ListingForm({
                             ...previous,
                             ...photos,
                         }));
+
                         setErrors((previous) => ({
                             ...previous,
                             photos: undefined,
@@ -192,7 +215,9 @@ export function ListingForm({
             </section>
 
             <section className={styles.section}>
-                <h2 className={styles.sectionTitle}>Informacje o przedmiocie</h2>
+                <h2 className={styles.sectionTitle}>
+                    Informacje o przedmiocie
+                </h2>
 
                 <div className={styles.fieldsStack}>
                     <Input
@@ -202,7 +227,9 @@ export function ListingForm({
                         error={Boolean(errors.title)}
                         errorMessage={errors.title}
                         disabled={isSubmitting}
-                        onChange={(event) => updateField('title', event.target.value)}
+                        onChange={(event) =>
+                            updateField('title', event.target.value)
+                        }
                     />
 
                     <Textarea
@@ -301,8 +328,9 @@ export function ListingForm({
                     type="submit"
                     variant="primary"
                     loading={isSubmitting}
+                    disabled={isSubmitting}
                 >
-                    Dodaj
+                    {formMode === 'edit' ? 'Zapisz zmiany' : 'Dodaj'}
                 </Button>
             </div>
         </form>
