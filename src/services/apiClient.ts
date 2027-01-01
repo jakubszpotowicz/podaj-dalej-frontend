@@ -5,8 +5,8 @@ import { getAccessToken, setAccessToken } from './sessionToken'
 const BASE_URL = (import.meta.env.VITE_API_BASE_URL ?? '').replace(/\/+$/, '')
 
 let refreshPromise: Promise<string | null> | null = null
+export async function refreshAccessToken(): Promise<string | null> {
 
-async function refreshAccessToken(): Promise<string | null> {
     if (!refreshPromise) {
         refreshPromise = fetch(`${BASE_URL}/api/v1/auth/refresh`, {
             method: 'POST',

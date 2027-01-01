@@ -116,7 +116,6 @@ export function ListingForm({
             if (onSubmit) {
                 if (values.newPhotos.length > 0) {
                     const uploadedPhotos = await uploadPhotos(values.newPhotos);
-
                     payload.newPhotoIds = uploadedPhotos.map((photo) => photo.id);
                 }
 

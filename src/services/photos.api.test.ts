@@ -32,7 +32,7 @@ describe('photos.api', () => {
 
         const [url, options] = fetchMock.mock.calls[0]
 
-        expect(url).toBe('/api/v1/photos')
+        expect(url).toBe('http://localhost:5080/api/v1/photos')
         expect(options?.method).toBe('POST')
         expect(options?.body).toBeInstanceOf(FormData)
         expect((options?.body as FormData).getAll('photos')).toHaveLength(1)

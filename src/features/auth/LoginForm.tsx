@@ -1,3 +1,4 @@
+
 import { useState } from 'react'
 import type { FormEvent } from 'react'
 import { Link } from 'react-router-dom'
@@ -10,12 +11,17 @@ import styles from './LoginForm.module.css'
 import { AuthModeSwitch } from './AuthModeSwitch'
 import GoogleIcon from './GoogleIcon'
 import { ApiError } from '../../services/apiErrors'
+import { useAuth } from './context/useAuth'
+
+
 export interface LoginFormProps {
     onSuccess?: (email: string) => void
     onGoogleLogin?: () => void
 }
 
 export function LoginForm({ onSuccess, onGoogleLogin }: LoginFormProps) {
+    const { refreshUser } = useAuth()
+
     const [email, setEmail] = useState('')
     const [password, setPassword] = useState('')
 
@@ -32,11 +38,16 @@ export function LoginForm({ onSuccess, onGoogleLogin }: LoginFormProps) {
 
         const errors = validateLogin({ email, password })
         setFieldErrors(errors)
+
         if (Object.keys(errors).length > 0) return
 
         setIsSubmitting(true)
+
         try {
             const response = await login({ email, password })
+
+            await refreshUser()
+
             onSuccess?.(response.user.email)
         } catch (error) {
             if (error instanceof ApiError) {
@@ -57,8 +68,7 @@ export function LoginForm({ onSuccess, onGoogleLogin }: LoginFormProps) {
                         : 'Nie udało się zalogować. Spróbuj ponownie.',
                 )
             }
-        }
-    finally {
+        } finally {
             setIsSubmitting(false)
         }
     }
@@ -70,7 +80,9 @@ export function LoginForm({ onSuccess, onGoogleLogin }: LoginFormProps) {
         try {
             await Promise.resolve(onGoogleLogin?.())
         } catch {
-            setFormError('Logowanie przez Google nie powiodło się. Spróbuj ponownie.')
+            setFormError(
+                'Logowanie przez Google nie powiodło się. Spróbuj ponownie.',
+            )
         } finally {
             setIsGoogleLoading(false)
         }
@@ -84,7 +96,9 @@ export function LoginForm({ onSuccess, onGoogleLogin }: LoginFormProps) {
                 <h1 id="login-heading" className={styles.title}>
                     Zaloguj się
                 </h1>
-                <p className={styles.subtitle}>Witaj ponownie w Podaj Dalej</p>
+                <p className={styles.subtitle}>
+                    Witaj ponownie w Podaj Dalej
+                </p>
             </div>
 
             <form className={styles.form} onSubmit={handleSubmit} noValidate>
@@ -101,7 +115,10 @@ export function LoginForm({ onSuccess, onGoogleLogin }: LoginFormProps) {
                     onChange={(event) => {
                         setEmail(event.target.value)
                         if (fieldErrors.email) {
-                            setFieldErrors((prev) => ({ ...prev, email: undefined }))
+                            setFieldErrors((prev) => ({
+                                ...prev,
+                                email: undefined,
+                            }))
                         }
                     }}
                 />
@@ -119,7 +136,10 @@ export function LoginForm({ onSuccess, onGoogleLogin }: LoginFormProps) {
                     onChange={(event) => {
                         setPassword(event.target.value)
                         if (fieldErrors.password) {
-                            setFieldErrors((prev) => ({ ...prev, password: undefined }))
+                            setFieldErrors((prev) => ({
+                                ...prev,
+                                password: undefined,
+                            }))
                         }
                     }}
                 />
@@ -156,12 +176,11 @@ export function LoginForm({ onSuccess, onGoogleLogin }: LoginFormProps) {
                     disabled={isSubmitting}
                     onClick={handleGoogleClick}
                 >
-    <span className={styles.googleButtonContent}>
-        <GoogleIcon size={20} />
-        <span>Kontynuuj z Google</span>
-    </span>
+                    <span className={styles.googleButtonContent}>
+                        <GoogleIcon size={20} />
+                        <span>Kontynuuj z Google</span>
+                    </span>
                 </Button>
-
             </form>
 
             <p className={styles.footerText}>
@@ -170,7 +189,6 @@ export function LoginForm({ onSuccess, onGoogleLogin }: LoginFormProps) {
                     Zarejestruj się
                 </Link>
             </p>
-
         </section>
     )
 }

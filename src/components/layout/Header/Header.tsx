@@ -1,8 +1,9 @@
-import React from 'react';
-import { Link } from 'react-router-dom';
-import { UserRound } from 'lucide-react';
 
-import styles from './Header.module.css';
+import React from 'react'
+import { Link } from 'react-router-dom'
+import { UserRound } from 'lucide-react'
+
+import styles from './Header.module.css'
 
 export type HeaderRoute =
     | 'home'
@@ -10,27 +11,31 @@ export type HeaderRoute =
     | 'chat'
     | 'profile'
     | 'notifications'
-    | 'new-item';
+    | 'new-item'
 
 interface HeaderProps {
-    activeRoute?: HeaderRoute;
-    unreadChatCount?: number;
-    unreadNotificationsCount?: number;
-    onLogoClick?: () => void;
-    onFavoritesClick?: () => void;
-    onChatClick?: () => void;
-    onProfileClick?: () => void;
-    onNotificationsClick?: () => void;
-    onAddClick?: () => void;
+    activeRoute?: HeaderRoute
+    unreadChatCount?: number
+    unreadNotificationsCount?: number
+    onLogoClick?: () => void
+    onFavoritesClick?: () => void
+    onChatClick?: () => void
+    onProfileClick?: () => void
+    onNotificationsClick?: () => void
+    onAddClick?: () => void
+    isLoggedIn?: boolean
+    isLoading?: boolean
+    onLoginClick?: () => void
+    onLogout?: () => void
 }
 
 const formatBadge = (count?: number) => {
-    if (!count || count <= 0) return null;
-    return count > 99 ? '99+' : String(count);
-};
+    if (!count || count <= 0) return null
+    return count > 99 ? '99+' : String(count)
+}
 
 interface BrandLogoProps {
-    onClick?: () => void;
+    onClick?: () => void
 }
 
 function BrandLogo({ onClick }: BrandLogoProps) {
@@ -40,16 +45,16 @@ function BrandLogo({ onClick }: BrandLogoProps) {
             className={styles.brandLogo}
             aria-label="Podaj Dalej – strona główna"
             onClick={(event) => {
-                if (!onClick) return;
+                if (!onClick) return
 
-                event.preventDefault();
-                onClick();
+                event.preventDefault()
+                onClick()
             }}
         >
             <span className={styles.brandLogoFirst}>podaj</span>
             <span className={styles.brandLogoSecond}>dalej</span>
         </Link>
-    );
+    )
 }
 
 export const Header: React.FC<HeaderProps> = ({
@@ -62,9 +67,13 @@ export const Header: React.FC<HeaderProps> = ({
                                                   onProfileClick,
                                                   onNotificationsClick,
                                                   onAddClick,
+                                                  isLoggedIn = false,
+                                                  isLoading = false,
+                                                  onLoginClick,
+                                                  onLogout,
                                               }) => {
-    const chatBadge = formatBadge(unreadChatCount);
-    const notificationsBadge = formatBadge(unreadNotificationsCount);
+    const chatBadge = formatBadge(unreadChatCount)
+    const notificationsBadge = formatBadge(unreadNotificationsCount)
 
     return (
         <header className={styles.header}>
@@ -235,18 +244,43 @@ export const Header: React.FC<HeaderProps> = ({
                         </span>
                     </button>
 
-                    <button
-                        type="button"
-                        className={styles.cta}
-                        aria-current={
-                            activeRoute === 'new-item' ? 'page' : undefined
-                        }
-                        onClick={onAddClick}
-                    >
-                        Dodaj przedmiot
-                    </button>
+                    {/* AKCJE AUTORYZACJI */}
+                    {!isLoading && (
+                        isLoggedIn ? (
+                            <>
+                                <button
+                                    type="button"
+                                    className={styles.cta}
+                                    aria-current={
+                                        activeRoute === 'new-item'
+                                            ? 'page'
+                                            : undefined
+                                    }
+                                    onClick={onAddClick}
+                                >
+                                    Dodaj przedmiot
+                                </button>
+
+                                <button
+                                    type="button"
+                                    className={styles.cta}
+                                    onClick={onLogout}
+                                >
+                                    Wyloguj
+                                </button>
+                            </>
+                        ) : (
+                            <button
+                                type="button"
+                                className={styles.cta}
+                                onClick={onLoginClick}
+                            >
+                                Zaloguj się
+                            </button>
+                        )
+                    )}
                 </nav>
             </div>
         </header>
-    );
-};
+    )
+}
