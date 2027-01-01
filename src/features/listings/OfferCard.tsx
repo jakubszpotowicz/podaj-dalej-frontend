@@ -54,7 +54,7 @@ export function OfferCard({ offer, onToggleFavorite }: OfferCardProps) {
                     <span>{offer.location.label}</span>
                 </div>
 
-                <Link to={`/offers/${offer.id}`} className={`${styles.button} ${styles.primary} ${styles.cta}`}>
+                <Link to={`/items/${offer.id}`} className={`${styles.button} ${styles.primary} ${styles.cta}`}>
                     Zobacz ogłoszenie
                 </Link>
             </div>

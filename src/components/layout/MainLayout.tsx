@@ -3,6 +3,7 @@ import { Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { Header, type HeaderRoute } from './Header/Header'
 import { ROUTES } from '../../app/router/routes'
 import { useAuth } from '../../features/auth/context/useAuth'
+import { SiteFooter } from './SiteFooter'
 
 function getActiveRoute(pathname: string): HeaderRoute | undefined {
     if (pathname === ROUTES.home) return 'home'
@@ -38,6 +39,7 @@ export function MainLayout() {
             <main>
                 <Outlet />
             </main>
+            <SiteFooter />
         </>
     )
 }

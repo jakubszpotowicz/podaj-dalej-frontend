@@ -1,24 +1,30 @@
-import { useEffect, useRef, useState } from 'react';
-import { SiteFooter } from '../components/layout/SiteFooter';
-import { CategoryBar } from '../features/listings/CategoryBar';
-import { HeroBanner } from '../features/listings/HeroBanner';
-import { OfferCard } from '../features/listings/OfferCard';
-import { OffersPagination } from '../features/listings/OffersPagination';
-import { OffersSearchBar } from '../features/listings/OffersSearchBar';
-import { fetchOffersMock } from '../features/listings/offersMock';
+
+import { useEffect, useState } from 'react'
+import { OfferCard } from '../features/listings/OfferCard'
+import { OffersPagination } from '../features/listings/OffersPagination'
+import { fetchOffersMock } from '../features/listings/offersMock'
 import {
     LISTING_MODE_LABELS,
-    OFFERS_SORT_LABELS,
-    type ListingModeFilter,
+    OFFER_CATEGORIES,
     type OfferListItem,
+    type OffersResponse,
     type OffersSort,
-} from '../features/listings/offersList.types';
-import type { ListingMode } from '../features/listings/types';
-import { useOffersQuery } from '../hooks/useOffersQuery';
-import styles from './HomePage.module.css';
+} from '../features/listings/offersList.types'
+import type { ListingMode } from '../features/listings/types'
+import { useOffersQuery } from '../hooks/useOffersQuery'
+import styles from './HomePage.module.css'
 
-const MODE_FILTERS: ListingModeFilter[] = ['all', 'give', 'swap', 'rent'];
-const SORT_OPTIONS: OffersSort[] = ['newest', 'oldest', 'title_asc'];
+interface LoadedOffers {
+    requestKey: string
+    response: OffersResponse
+}
+
+interface RequestFailure {
+    requestKey: string
+    message: string
+}
+
+const LISTING_MODES: ListingMode[] = ['give', 'swap', 'rent']
 
 export default function HomePage() {
     const {
@@ -34,197 +40,283 @@ export default function HomePage() {
         submitSearch,
         resetFilters,
         hasActiveFilters,
-    } = useOffersQuery({ pageSize: 8, debounceMs: 350 });
+    } = useOffersQuery({ pageSize: 8, debounceMs: 350 })
 
-    const catalogRef = useRef<HTMLElement | null>(null);
+    const [loadedOffers, setLoadedOffers] = useState<LoadedOffers | null>(null)
+    const [requestFailure, setRequestFailure] = useState<RequestFailure | null>(null)
+    const [retryCount, setRetryCount] = useState(0)
 
-    const [offers, setOffers] = useState<OfferListItem[]>([]);
-    const [totalCount, setTotalCount] = useState(0);
-    const [totalPages, setTotalPages] = useState(1);
-    const [loadedQueryKey, setLoadedQueryKey] = useState<string | null>(null);
-    const [requestError, setRequestError] = useState<{
-        queryKey: string;
-        message: string;
-    } | null>(null);
+    const queryKey = JSON.stringify(query)
+    const requestKey = `${queryKey}:${retryCount}`
 
-    const queryKey = JSON.stringify(query);
-    const loading = loadedQueryKey !== queryKey;
-
-    const error =
-        requestError?.queryKey === queryKey ? requestError.message : null;
     useEffect(() => {
-        const controller = new AbortController();
+        const controller = new AbortController()
 
-
-
-        fetchOffersMock(query, { signal: controller.signal, delayMs: 180 })
+        fetchOffersMock(query, {
+            signal: controller.signal,
+            delayMs: 180,
+        })
             .then((response) => {
-                if (controller.signal.aborted) return;
-
-                setOffers(response.items);
-                setTotalCount(response.totalCount);
-                setTotalPages(response.totalPages);
-                setLoadedQueryKey(queryKey);
+                setLoadedOffers({
+                    requestKey,
+                    response,
+                })
             })
-            .catch((err: unknown) => {
-                if (controller.signal.aborted) return;
-
-                if (err instanceof DOMException && err.name === 'AbortError') {
-                    return;
+            .catch((error: unknown) => {
+                if (error instanceof Error && error.name === 'AbortError') {
+                    return
                 }
 
-                setRequestError({
-                    queryKey,
-                    message: 'Nie udało się pobrać listy ogłoszeń. Spróbuj ponownie.',
-                });
-                setLoadedQueryKey(queryKey);
-            });
+                setRequestFailure({
+                    requestKey,
+                    message: 'Nie udało się pobrać ofert. Spróbuj ponownie.',
+                })
+            })
 
-        return () => controller.abort();
-    }, [query, queryKey]);
+        return () => {
+            controller.abort()
+        }
+    }, [query, requestKey])
 
-    const handleToggleFavorite = (offerId: string) => {
-        setOffers((prev) =>
-            prev.map((item) =>
-                item.id === offerId ? { ...item, isFavorite: !item.isFavorite } : item,
-            ),
-        );
-    };
+    const isCurrentQueryLoaded = loadedOffers?.requestKey === requestKey
+    const hasCurrentRequestFailed = requestFailure?.requestKey === requestKey
 
-    const handleBrowseClick = () => {
-        catalogRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    };
+    const isLoading = !isCurrentQueryLoaded && !hasCurrentRequestFailed
 
-    const getModeLabel = (mode: ListingModeFilter) =>
-        mode === 'all' ? 'Wszystkie ogłoszenia' : LISTING_MODE_LABELS[mode as ListingMode];
+    const response = isCurrentQueryLoaded
+        ? loadedOffers.response
+        : null
+
+    const offers: OfferListItem[] = response?.items ?? []
+
+    const handleRetry = () => {
+        setRetryCount((count) => count + 1)
+    }
 
     return (
-        <>
-            <CategoryBar
-                value={query.categoryId ?? 'all'}
-                disabled={loading}
-                onChange={setCategoryId}
-            />
+        <div className={styles.page}>
+            <section className={styles.section}>
+                <div>
+                    <h1 className={styles.sectionTitle}>
+                        Znajdź coś dla siebie
+                    </h1>
+                    <p>
+                        Podaj dalej rzeczy, których już nie potrzebujesz.
+                    </p>
+                </div>
 
-            <main className={styles.page}>
-                <HeroBanner onBrowseClick={handleBrowseClick} />
+                <form
+                    onSubmit={(event) => {
+                        event.preventDefault()
+                        submitSearch()
+                    }}
+                >
+                    <label>
+                        Czego szukasz?
+                        <input
+                            type="search"
+                            value={searchInput}
+                            onChange={(event) => setSearchInput(event.target.value)}
+                            placeholder="Wpisz nazwę przedmiotu"
+                        />
+                    </label>
 
-                <OffersSearchBar
-                    queryValue={searchInput}
-                    locationValue={locationInput}
-                    disabled={loading}
-                    onQueryChange={setSearchInput}
-                    onLocationChange={setLocationInput}
-                    onSubmit={() => submitSearch()}
-                />
+                    <label>
+                        Lokalizacja
+                        <input
+                            type="text"
+                            value={locationInput}
+                            onChange={(event) => setLocationInput(event.target.value)}
+                            placeholder="Wpisz miejscowość"
+                        />
+                    </label>
 
-                <section ref={catalogRef} className={styles.section} aria-busy={loading}>
+                    <button type="submit">
+                        Szukaj
+                    </button>
+                </form>
+            </section>
+
+            <section className={styles.section}>
+                <div className={styles.sectionHeader}>
+                    <h2 className={styles.sectionTitle}>
+                        Kategorie
+                    </h2>
+
+                    <button
+                        type="button"
+                        className={styles.resetLink}
+                        onClick={resetFilters}
+                        disabled={!hasActiveFilters}
+                    >
+                        Wyczyść filtry
+                    </button>
+                </div>
+
+                <div className={styles.chipsRow}>
+                    <button
+                        type="button"
+                        className={`${styles.chip} ${
+                            query.categoryId === 'all' ? styles.chipActive : ''
+                        }`}
+                        aria-pressed={query.categoryId === 'all'}
+                        onClick={() => setCategoryId('all')}
+                    >
+                        Wszystkie
+                    </button>
+
+                    {OFFER_CATEGORIES.map((category) => (
+                        <button
+                            key={category.id}
+                            type="button"
+                            className={`${styles.chip} ${
+                                query.categoryId === category.id
+                                    ? styles.chipActive
+                                    : ''
+                            }`}
+                            aria-pressed={query.categoryId === category.id}
+                            onClick={() => setCategoryId(category.id)}
+                        >
+                            {category.label}
+                        </button>
+                    ))}
+                </div>
+            </section>
+
+            <section className={styles.section}>
+                <div className={styles.sectionHeader}>
+                    <h2 className={styles.sectionTitle}>
+                        Sposób udostępnienia
+                    </h2>
+                </div>
+
+                <div className={styles.chipsRow}>
+                    <button
+                        type="button"
+                        className={`${styles.chip} ${
+                            query.mode === 'all' ? styles.chipActive : ''
+                        }`}
+                        aria-pressed={query.mode === 'all'}
+                        onClick={() => setMode('all')}
+                    >
+                        Wszystkie
+                    </button>
+
+                    {LISTING_MODES.map((mode) => (
+                        <button
+                            key={mode}
+                            type="button"
+                            className={`${styles.chip} ${
+                                query.mode === mode ? styles.chipActive : ''
+                            }`}
+                            aria-pressed={query.mode === mode}
+                            onClick={() => setMode(mode)}
+                        >
+                            {LISTING_MODE_LABELS[mode]}
+                        </button>
+                    ))}
+                </div>
+            </section>
+
+            <section className={styles.section}>
+                <div className={styles.toolbar}>
                     <div className={styles.sectionHeader}>
-                        <h2 className={styles.sectionTitle}>Odkryj przedmioty</h2>
+                        <h2 className={styles.sectionTitle}>
+                            Dostępne oferty
+                        </h2>
+
+                        {!isLoading && !hasCurrentRequestFailed && response && (
+                            <span className={styles.count}>
+                                {response.totalCount}{' '}
+                                {response.totalCount === 1 ? 'oferta' : 'ofert'}
+                            </span>
+                        )}
+                    </div>
+
+                    <label className={styles.sortControl}>
+                        <span className={styles.sortText}>
+                            Sortuj:
+                        </span>
+
+                        <select
+                            className={styles.sortSelect}
+                            value={query.sort ?? 'newest'}
+                            onChange={(event) =>
+                                setSort(event.target.value as OffersSort)
+                            }
+                        >
+                            <option value="newest">Najnowsze</option>
+                            <option value="oldest">Najstarsze</option>
+                            <option value="title_asc">Nazwa A–Z</option>
+                        </select>
+                    </label>
+                </div>
+
+                {isLoading && (
+                    <div role="status" aria-label="Ładowanie ofert">
+                        <div className={styles.grid}>
+                            {Array.from({ length: 8 }, (_, index) => (
+                                <div
+                                    key={index}
+                                    className={styles.skeletonCard}
+                                />
+                            ))}
+                        </div>
+                        <p>Ładowanie ofert...</p>
+                    </div>
+                )}
+
+                {!isLoading && hasCurrentRequestFailed && (
+                    <div className={styles.feedbackError} role="alert">
+                        <p>{requestFailure.message}</p>
 
                         <button
                             type="button"
-                            className={styles.resetLink}
-                            disabled={loading || !hasActiveFilters}
-                            onClick={resetFilters}
+                            onClick={handleRetry}
                         >
-                            Wyczyść filtry
+                            Spróbuj ponownie
                         </button>
                     </div>
+                )}
 
-                    <div className={styles.chipsRow} role="group" aria-label="Sposób udostępnienia">
-                        {MODE_FILTERS.map((mode) => {
-                            const isActive = (query.mode ?? 'all') === mode;
-                            return (
-                                <button
-                                    key={mode}
-                                    type="button"
-                                    disabled={loading}
-                                    aria-pressed={isActive}
-                                    className={`${styles.chip} ${isActive ? styles.chipActive : ''}`}
-                                    onClick={() => setMode(mode)}
-                                >
-                                    {getModeLabel(mode)}
-                                </button>
-                            );
-                        })}
-                    </div>
-
-                    <div className={styles.toolbar}>
-                        <p className={styles.count} aria-live="polite">
-                            {totalCount} ogłoszeń
+                {!isLoading && !hasCurrentRequestFailed && offers.length === 0 && (
+                    <div className={styles.emptyBox}>
+                        <h3>Nie znaleziono ofert</h3>
+                        <p>
+                            Spróbuj zmienić wyszukiwanie lub wybrane filtry.
                         </p>
 
-                        <label className={styles.sortControl}>
-                            <span className={styles.sortText}>Sortuj:</span>
-                            <select
-                                className={styles.sortSelect}
-                                value={query.sort ?? 'newest'}
-                                disabled={loading}
-                                onChange={(e) => setSort(e.target.value as OffersSort)}
+                        {hasActiveFilters && (
+                            <button
+                                type="button"
+                                className={styles.resetLink}
+                                onClick={resetFilters}
                             >
-                                {SORT_OPTIONS.map((option) => (
-                                    <option key={option} value={option}>
-                                        {OFFERS_SORT_LABELS[option]}
-                                    </option>
-                                ))}
-                            </select>
-                        </label>
+                                Wyczyść filtry
+                            </button>
+                        )}
                     </div>
+                )}
 
-                    {error && (
-                        <p className={styles.feedbackError} role="alert">
-                            {error}
-                        </p>
-                    )}
-
-                    {loading && (
-                        <div className={styles.grid} aria-hidden="true">
-                            {Array.from({ length: query.pageSize ?? 8 }).map((_, index) => (
-                                <div key={index} className={styles.skeletonCard} />
-                            ))}
-                        </div>
-                    )}
-
-                    {!loading && !error && offers.length === 0 && (
-                        <div className={styles.emptyBox}>
-                            <p className={styles.feedback}>
-                                Brak ogłoszeń spełniających wybrane kryteria.
-                            </p>
-                            {hasActiveFilters && (
-                                <button
-                                    type="button"
-                                    className={styles.resetLink}
-                                    onClick={resetFilters}
-                                >
-                                    Wyczyść filtry
-                                </button>
-                            )}
-                        </div>
-                    )}
-
-                    {!loading && !error && offers.length > 0 && (
+                {!isLoading && !hasCurrentRequestFailed && offers.length > 0 && response && (
+                    <>
                         <div className={styles.grid}>
                             {offers.map((offer) => (
                                 <OfferCard
                                     key={offer.id}
                                     offer={offer}
-                                    onToggleFavorite={handleToggleFavorite}
                                 />
                             ))}
                         </div>
-                    )}
 
-                    <OffersPagination
-                        page={query.page ?? 1}
-                        totalPages={totalPages}
-                        disabled={loading}
-                        onPageChange={setPage}
-                    />
-                </section>
-            </main>
-
-            <SiteFooter />
-        </>
-    );
+                        <OffersPagination
+                            page={response.page}
+                            totalPages={response.totalPages}
+                            onPageChange={setPage}
+                        />
+                    </>
+                )}
+            </section>
+        </div>
+    )
 }
