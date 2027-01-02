@@ -7,7 +7,7 @@ describe('App', () => {
     render(<App />)
 
     expect(
-        screen.getByRole('heading', { name: 'Znajdź coś dla siebie' })
+        screen.getByRole('heading', { name: /nie potrzebujesz\?.*podaj dalej/i })
     ).toBeInTheDocument()
   })
 })
